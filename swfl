@@ -1,1762 +1,1638 @@
--- tint392 missile
-repeat
-    wait()
-until game:IsLoaded()
+local Flames_API = loadstring(game:HttpGet("https://raw.githubusercontent.com/EnterpriseExperience/MicUpSource/refs/heads/main/Flame_Hubs_API.lua"))()
+local Workspace, VirtualUser, HttpService, AssetService, Players, SoundService, ReplicatedStorage, Teams, vc_internal, vc_service
+local Script_Version = "V1.2.1-SWFL"
+for _, name in ipairs({
+"Workspace",
+"VirtualUser",
+"HttpService",
+"AssetService",
+"Players",
+"SoundService",
+"ReplicatedStorage",
+"Teams",
+"VoiceChatInternal",
+"VoiceChatService"
+}) do
+local service = Flames_API.Service(name)
+if name == "Workspace" then
+    Workspace = service
+elseif name == "VirtualUser" then
+    VirtualUser = service
+elseif name == "HttpService" then
+    HttpService = service
+elseif name == "AssetService" then
+    AssetService = service
+elseif name == "Players" then
+    Players = service
+elseif name == "SoundService" then
+    SoundService = service
+elseif name == "ReplicatedStorage" then
+    ReplicatedStorage = service
+elseif name == "Teams" then
+    Teams = service
+elseif name == "VoiceChatInternal" then
+    vc_internal = service
+elseif name == "VoiceChatService" then
+    vc_service = service
+end
 
-local vu1 = game:GetService('HttpService')
-local vu2 = game:GetService('MarketplaceService')
-local v3 = game.Players.LocalPlayer
-local vu4 = [[https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=]] .. v3.UserId .. '&size=420x420&format=Png&isCircular=false'
-local v5, v6 = pcall(function()
-    return vu1:JSONDecode(game:HttpGet(vu4))
-end)
-local v7 = not (v5 and (v6 and (v6.data and (v6.data[1] and v6.data[1].imageUrl)))) and 'https://tr.rbxcdn.com/default_avatar.png' or v6.data[1].imageUrl
-local v8 = identifyexecutor and identifyexecutor() or is_sirhurt_closure and 'Sirhurt' or (pebc_execute and 'ProtoSmasher' or syn and 'Synapse X') or (secure_load and 'Sentinel' or KRNL_LOADED and 'Krnl' or (SONA_LOADED and 'Sona' or 'Unknown Executor'))
-local _ = nil -- Removed HWID hash
-local v9 = vu1
-local vu10 = 'N/A' -- Removed IP lookup
-local v11 = tostring(game.PlaceId)
-local v12 = 'roblox://placeId=' .. v11 .. '&gameInstanceId=' .. tostring(game.JobId)
-local vu13 = 'Unknown Game'
+end
+local WAIT = wait
+local Wait = wait
+local Cars = Workspace:FindFirstChild('Cars') or Workspace:WaitForChild("Cars", 3)
+local loadCharRemote = ReplicatedStorage:FindFirstChild('loadCharRemote')
+local TeamEvent = ReplicatedStorage:FindFirstChild('TeamEvent')
+local SpawnCar = ReplicatedStorage:FindFirstChild('SpawnCar')
+local Song_Control_Event = ReplicatedStorage:WaitForChild("songControlEvent")
+local LocalPlayer = Players.LocalPlayer
+local Character = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+local Humanoid = Character and Character:FindFirstChildWhichIsA('Humanoid') or Character:WaitForChild('Humanoid', 3)
+local Head = Character and Character:FindFirstChild("Head") or Character:WaitForChild("Head", 3)
+local HumanoidRootPart = Character and Character:FindFirstChild('HumanoidRootPart') or Humanoid.RootPart or Character:WaitForChild('HumanoidRootPart', 1)
+local PlayerGui = LocalPlayer:WaitForChild("PlayerGui") or LocalPlayer:FindFirstChildOfClass("PlayerGui")
+local PlayerScripts = LocalPlayer:FindFirstChildOfClass('PlayerScripts')
+local GC = getconnections or get_signal_cons
+http_request = (syn and syn.request) or (http and http.request) or http_request or (fluxus and fluxus.request) or request
+local function Dynamic_Character_Updater(character)
+Character = character or LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+task.wait(0.3)
+local hrp = character:FindFirstChild("HumanoidRootPart") or character:WaitForChild("HumanoidRootPart", 3)
+HumanoidRootPart = (hrp and hrp:IsA("BasePart")) and hrp
+local hum = character:FindFirstChildOfClass("Humanoid")
+Humanoid = (hum and hum:IsA("Humanoid")) and hum
 
-pcall(function()
-    vu13 = vu2:GetProductInfo(game.PlaceId).Name
-end)
+local head = character:FindFirstChild("Head")
+Head = (head and head:IsA("BasePart")) and head
 
--- Removed v14, v15, v16 (Webhook data and request functions)
-
+end
+Dynamic_Character_Updater(Character)
+task.wait(0.2)
+LocalPlayer.CharacterAdded:Connect(function(newCharacter)
+task.wait(1)
+Dynamic_Character_Updater(newCharacter)
+LocalPlayer.CharacterAdded:Wait()
 task.wait(0.5)
-
-local vu18 = game:GetService('Players')
-local vu19 = game:GetService('RunService')
-local vu20 = game:GetService('Workspace')
-local vu21 = game:GetService('UserInputService')
-local vu22 = game:GetService('VirtualInputManager')
-local vu23 = game:GetService('TweenService')
-local vu24 = vu18.LocalPlayer
-local v25 = {
-    {
-        label = 'BLUE',
-        color = Color3.fromRGB(0, 120, 255),
-    },
-    {
-        label = 'RED',
-        color = Color3.fromRGB(255, 0, 0),
-    },
-    {
-        label = 'WHITE',
-        color = Color3.fromRGB(255, 255, 255),
-    },
-    {
-        label = 'PURPLE',
-        color = Color3.fromRGB(128, 0, 128),
-    },
-    {
-        label = 'GREEN',
-        color = Color3.fromRGB(0, 255, 0),
-    },
-    {
-        label = 'YELLOW',
-        color = Color3.fromRGB(255, 255, 0),
-    },
-}
-local vu26 = nil
-local vu27 = false
-local vu28 = 100
-local vu29 = 0.1
-local vu30 = 0.16
-local vu31 = 0
-local vu32 = v25[1].color
-
-local function vu40()
-    local v33 = vu24.Character and vu24.Character:FindFirstChild('Aircraft') or vu20:FindFirstChild(vu24.Name .. ' Aircraft')
-
-    if v33 and v33:FindFirstChild('BlockStd') and v33.BlockStd:FindFirstChild('BlockStd') then
-        local v34 = v33.BlockStd.BlockStd
-
-        v33.PrimaryPart = v34
-        v34.Anchored = false
-
-        local v35, v36, v37 = ipairs(v33.BlockStd:GetDescendants())
-
-        while true do
-            local v38
-
-            v37, v38 = v35(v36, v37)
-
-            if v37 == nil then
-                break
-            end
-            if v38:IsA('BasePart') and v38 ~= v34 then
-                local v39 = Instance.new('WeldConstraint')
-
-                v39.Part0 = v34
-                v39.Part1 = v38
-                v39.Parent = v34
-            end
-        end
-
-        return v33, v34, v33:FindFirstChild('ExplosiveBlock') or v33:GetChildren()[9]
-    end
+Character = newCharacter
+HumanoidRootPart = newCharacter:FindFirstChild("HumanoidRootPart") or newCharacter:WaitForChild("HumanoidRootPart", 5)
+Humanoid = newCharacter:FindFirstChild("Humanoid") or newCharacter:FindFirstChildWhichIsA("Humanoid") or newCharacter:WaitForChild("Humanoid", 5)
+Head = newCharacter:FindFirstChild("Head") or newCharacter:WaitForChild("Head", 5)
+wait(0.2)
+if getgenv().JumpCooldown_Bypass or getgenv().JumpCooldown_Bypass == true then
+local Jump_2 = newCharacter:FindFirstChild('JumpCooldown2')
+if not Jump_2 then
+getgenv().NoJumpCooldownToggle:Set(false)
+return notify("Failure:", "JumpCooldown2 does not exist in Character!", 5)
 end
+local Jump = newCharacter:FindFirstChild('JumpCooldown')
+if not Jump then
+getgenv().NoJumpCooldownToggle:Set(false)
+return notify("Failure:", "JumpCooldown does not exist in Character!", 5)
+end
+wait()
+if Jump_2 and Jump_2:IsA("LocalScript") then
+newCharacter:FindFirstChild("JumpCooldown2").Disabled = true
+wait(0.2)
+newCharacter:FindFirstChild('JumpCooldown2'):Destroy()
+end
+if Jump and Jump:IsA("LocalScript") then
+newCharacter:FindFirstChild('JumpCooldown'):Destroy()
+end
+else
+warn("[LOG]:", "JumpCooldown is not enabled!")
+end
+end)
+wait()
+getgenv().All_Teams = getgenv().All_Teams or {}
+for _, team in pairs(Teams:GetChildren()) do
+table.insert(getgenv().All_Teams, team.Name)
+end
+wait(0.3)
+local Rayfield = loadstring(game:HttpGet('https://raw.githubusercontent.com/EnterpriseExperience/MicUpSource/refs/heads/main/GetUILibrary'))()
+local function retrieve_executor()
+local name
+if identifyexecutor then
+name = identifyexecutor()
+end
+return { Name = name or 'Unknown Executor' }
+end
+local function return_correct_executor()
+local details = retrieve_executor()
+return string.format('%s', details.Name)
+end
+wait(0.1)
+local executor_Name = return_correct_executor()
+local vc_internal = cloneref and cloneref(game:GetService('VoiceChatInternal')) or game:GetService('VoiceChatInternal')
+local vc_service = cloneref and cloneref(game:GetService('VoiceChatService')) or game:GetService('VoiceChatService')
+if getgenv().voiceChat_Check then
+warn('...')
+else
+getgenv().voiceChat_Check = true
+wait()
+local reconnecting = false
+local retryDuration = 4
+local maxAttempts = 500
+local function unsuspend()
+    if reconnecting then
+        return warn('Voice Chat Is Still Reconnecting.')
+    end
+    reconnecting = true
 
-local vu41 = game:GetService('TeleportService')
-local vu42 = 844929123
+    local attempts = 0
+    while attempts < maxAttempts do
+        local VoiceChatInternal = cloneref and cloneref(game:GetService('VoiceChatInternal')) or game:GetService('VoiceChatInternal')
+        local VoiceChatService = cloneref and cloneref(game:GetService('VoiceChatService')) or game:GetService('VoiceChatService')
 
-local function vu53()
-    local v43 = nil
-    local v44 = {}
-
-    while true do
-        local vu45 = 'https://games.roblox.com/v1/games/' .. vu42 .. '/servers/Public?sortOrder=Asc&limit=100'
-
-        if v43 then
-            vu45 = vu45 .. '&cursor=' .. v43
-        end
-
-        local v46, v47 = pcall(function()
-            return vu1:JSONDecode(game:HttpGet(vu45))
-        end)
-
-        if not (v46 and (v47 and v47.data)) then
-            break
-        end
-
-        local v48, v49, v50 = ipairs(v47.data)
-
-        while true do
-            local v51
-
-            v50, v51 = v48(v49, v50)
-
-            if v50 == nil then
-                break
-            end
-            if v51.playing > 10 and (v51.id ~= game.JobId and v51.playing < v51.maxPlayers) then
-                table.insert(v44, v51)
-            end
-        end
-
-        v43 = v47.nextPageCursor
-
-        if not v43 or #v44 >= 5 then
-            if #v44 <= 0 then
-                print('fuckplottingit: No servers found')
-            else
-                local v52 = v44[math.random(1, #v44)]
-
-                print('fuckplottining: Joining new server;', v52.id)
-                vu41:TeleportToPlaceInstance(vu42, v52.id, vu24)
-            end
-
+        VoiceChatInternal:Leave()
+        wait(0.2)
+        VoiceChatService:rejoinVoice()
+        wait(0.1)
+        VoiceChatService:joinVoice()
+        wait(0.3)
+        VoiceChatInternal:Leave()
+        task.wait(0.3)
+        VoiceChatService:rejoinVoice()
+        VoiceChatService:joinVoice()
+        wait(0.5)
+        if vc_internal.StateChanged ~= Enum.VoiceChatState.Ended then
+            print('Successfully reconnected to voice chat!')
+            reconnecting = false
             return
         end
+
+        attempts = attempts + 1
+        wait(retryDuration)
     end
 
-    v43 = nil
+    warn('Failed to reconnect after ' .. maxAttempts .. ' attempts.')
+    reconnecting = false
 end
 
-local vu54, vu55, vu56 = vu40()
-local vu57 = Instance.new('Part')
+local function onVoiceChatStateChanged(_, newState)
+    if newState == Enum.VoiceChatState.Ended and not reconnecting then
+        print('Voice chat disconnected, attempting to reconnect...')
+        unsuspend()
+    end
+end
 
-vu57.Shape = Enum.PartType.Ball
-vu57.Color = Color3.fromRGB(255, 255, 255)
-vu57.Material = Enum.Material.ForceField
-vu57.Size = Vector3.new(2, 2, 2)
-vu57.Anchored = true
-vu57.CanCollide = false
-vu57.Transparency = 0.6
-vu57.Parent = vu20
+vc_internal.StateChanged:Connect(onVoiceChatStateChanged)
 
-local v58 = Instance.new('Highlight')
+end
+local IMAGE_ID = 0
+if vc_internal.StateChanged == Enum.VoiceChatState.Ended then
+vc_internal:Leave()
+vc_internal:Leave()
+task.wait(0.1)
+vc_service:rejoinVoice()
+vc_service:joinVoice()
+wait()
+vc_internal:Leave()
+wait(0.2)
+vc_service:rejoinVoice()
+vc_service:joinVoice()
+task.wait(0.2)
+vc_service:rejoinVoice()
+end
+wait(0.1)
+local function request_vehicle()
+for _, v in pairs(Cars:GetChildren()) do
+if v:FindFirstChild('PlayerLoc').Value == LocalPlayer then
+return v
+end
+end
+return nil
+end
+wait(0.1)
+local Player_Vehicle = request_vehicle()
+wait(0.1)
+local Body
+wait(0.1)
+if Player_Vehicle then
+Body = Player_Vehicle:FindFirstChild("Body")
+else
+Body = nil
+end
+wait(0.1)
+local Window = Rayfield:CreateWindow({
+Name = 'SWFL Hub | '..tostring(Script_Version)..' | '..tostring(executor_Name),
+LoadingTitle = 'Enjoy, '..tostring(LocalPlayer),
+LoadingSubtitle = 'SWFL Hub.',
+ConfigurationSaving = {
+Enabled = false,
+FolderName = 'Config-SWFL',
+FileName = 'Config-SWFLScriptHub',
+},
+Discord = {
+Enabled = false,
+Invite = '',
+RememberJoins = false,
+},
+KeySystem = false,
+KeySettings = {
+Title = 'None',
+Subtitle = 'No key system is provided.',
+Note = '...',
+FileName = 'Key',
+SaveKey = false,
+GrabKeyFromSite = false,
+Key = { 'None' },
+},
+})
+wait()
+function notify(title, content, duration)
+Rayfield:Notify({
+Title = tostring(title),
+Content = tostring(content),
+Duration = tonumber(duration),
+Image = tonumber(IMAGE_ID),
+Actions = {
+Ignore = {
+Name = 'Okay.',
+Callback = function()
+print('...')
+end,
+},
+},
+})
+end
+wait(0.1)
+getgenv().notify = notify
+wait()
+local Tab1 = Window:CreateTab('🏡 Home 🏡', IMAGE_ID)
+local Section1 = Tab1:CreateSection('||| 🏡 Home 🏡 Section |||')
+local Tab2 = Window:CreateTab('🧍 LocalPlayer 🧍', IMAGE_ID)
+local Section2 = Tab2:CreateSection('||| 🧍 LocalPlayer 🧍 Section |||')
+local Tab3 = Window:CreateTab('🚗 Vehicle 🚗', IMAGE_ID)
+local Section3 = Tab3:CreateSection('||| 🚗 Vehicle 🚗 Section |||')
+local Tab4 = Window:CreateTab('🔥‍ Car Mods 🔥', IMAGE_ID)
+local Section4 = Tab4:CreateSection('||| 🔥‍ Modifications 🔥‍ Section |||')
+local Tab5 = Window:CreateTab('🤖‍ Exploits 🤖', IMAGE_ID)
+local Section5 = Tab5:CreateSection('||| 🤖‍ Exploits 🤖‍ Section |||')
+local Tab6 = Window:CreateTab('🦿 Teleports 🦿', IMAGE_ID)
+local Section6 = Tab6:CreateSection('||| 🦿 Teleports 🦿 Section |||')
+wait(0.1)
+if PlayerScripts:FindFirstChild("TireSmokeHandler") then
+notify("Hold On:", "Disabling LocalScript...", 6)
+wait(0.2)
+PlayerScripts:FindFirstChild("TireSmokeHandler").Disabled = true
+wait(0.3)
+if PlayerScripts:FindFirstChild("TireSmokeHandler").Disabled or PlayerScripts:FindFirstChild("TireSmokeHandler").Disabled == true then
+notify("Success:", "Disabled LocalScript successfully (hooked).", 5)
+end
+end
+wait(0.1)
+getgenv().antiAFK_Toggle = Tab1:CreateToggle({
+Name = 'Anti AFK',
+CurrentValue = false,
+Flag = 'AntiAFKToggleIdling',
+Callback = function(toggleTheAntiAFK)
+wait(0.5)
+if toggleTheAntiAFK then
+if getgenv().AntiAFK_Connection then
+getgenv().AntiAFK_Connection:Disconnect()
+getgenv().AntiAFK_Connection = nil
+end
+    if getgenv().AntiAFK_Connections then
+        for _, conn in pairs(getgenv().AntiAFK_Connections) do
+            conn:Disconnect()
+        end
+        getgenv().AntiAFK_Connections = nil
+    end
 
-v58.FillColor = Color3.fromRGB(0, 255, 0)
-v58.OutlineColor = Color3.fromRGB(0, 255, 0)
-v58.FillTransparency = 0.5
-v58.OutlineTransparency = 0
-v58.Adornee = vu57
-v58.Parent = vu57
+    getgenv().Use_GetConnections = not getgenv().Use_GetConnections
+    getgenv().Use_VirtualUser = not getgenv().Use_VirtualUser
 
-local vu59 = Instance.new('Part')
-
-vu59.Name = 'PredictionCollider'
-vu59.Size = Vector3.new(1, 0.5, 0.5)
-vu59.Anchored = true
-vu59.CanCollide = true
-vu59.Transparency = 0
-vu59.Parent = vu20
-
-vu19.Heartbeat:Connect(function()
-    if vu57 and vu57.Parent then
-        vu59.CFrame = vu57.CFrame
-
-        if vu24.Character then
-            local v60, v61, v62 = ipairs(vu24.Character:GetDescendants())
-
-            while true do
-                local v63
-
-                v62, v63 = v60(v61, v62)
-
-                if v62 == nil then
-                    break
+    local function disableAFKUsingGetConnections()
+        if GC then
+            getgenv().Use_GetConnections = true
+            getgenv().Use_VirtualUser = false
+            getgenv().AntiAFK_Connections = {}
+            for _, v in pairs(GC(LocalPlayer.Idled)) do
+                if v.Disable then
+                    v:Disable()
+                elseif v.Disconnect then
+                    v:Disconnect()
                 end
-                if v63:IsA('BasePart') then
-                    vu59.CollisionGroupId = 0
-                    vu59.CanCollide = true
-                    v63.CanCollide = true
-
-                    vu59:CanCollideWith(v63, false)
-                end
+                table.insert(getgenv().AntiAFK_Connections, v)
             end
         end
     end
-end)
 
-local vu64 = Instance.new('ScreenGui')
+    local function disableAFKUsingVirtualUser()
+        getgenv().Use_VirtualUser = true
+        getgenv().Use_GetConnections = false
+        wait()
+        getgenv().AntiAFK_Connection = LocalPlayer.Idled:Connect(function()
+            VirtualUser:CaptureController()
+            VirtualUser:ClickButton2(Vector2.new())
+        end)
+    end
+    wait(0.1)
+    if ReplicatedStorage:FindFirstChild('AfkEvent') then
+        ReplicatedStorage:FindFirstChild('AfkEvent').Parent = SoundService
+    end
+    wait(0.1)
+    if PlayerScripts:FindFirstChild('afkEnable') then
+        PlayerScripts:FindFirstChild('afkEnable').Disabled = true
+        PlayerScripts:FindFirstChild('afkEnable'):FindFirstChild('afkCheck2').Disabled = true
+        PlayerScripts:FindFirstChild('afkEnable'):FindFirstChild('afkCheck3').Disabled = true
+        wait(0.3)
+        PlayerScripts:FindFirstChild('afkEnable').Parent = SoundService
+    end
+    wait(0.1)
+    if GC then
+        disableAFKUsingGetConnections()
+    else
+        disableAFKUsingVirtualUser()
+    end
+else
+    if getgenv().AntiAFK_Connection then
+        getgenv().AntiAFK_Connection:Disconnect()
+        getgenv().AntiAFK_Connection = nil
+    end
 
-vu64.Parent = vu18.LocalPlayer:WaitForChild('PlayerGui')
-
-local vu65 = Instance.new('Frame')
-
-vu65.Size = UDim2.new(0, 340, 0, 435)
-vu65.Position = UDim2.new(0.5, -170, 0.5, -200)
-vu65.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
-vu65.Active = true
-vu65.Draggable = true
-vu64.IgnoreGuiInset = true
-vu64.ResetOnSpawn = false
-vu64.Parent = game:GetService('CoreGui')
-vu65.Parent = vu64
-
-local v66 = Instance.new('UIStroke')
-
-v66.Thickness = 4
-v66.Color = Color3.fromRGB(0, 0, 0)
-v66.Parent = vu65
-
-local v67 = Instance.new('ImageLabel')
-
-v67.Image = 'rbxassetid://1316045217'
-v67.ImageColor3 = Color3.fromRGB(0, 0, 0)
-v67.ImageTransparency = 0.4
-v67.Size = UDim2.new(1, 40, 1, 40)
-v67.Position = UDim2.new(0, -20, 0, -20)
-v67.BackgroundTransparency = 1
-v67.ZIndex = 0
-v67.Parent = vu65
-
-local vu68 = Instance.new('TextLabel')
-
-vu68.Size = UDim2.new(1, -40, 0, 40)
-vu68.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
-vu68.Text = 'leaked by tint392/ v1.0'
-vu68.TextColor3 = Color3.fromRGB(255, 255, 255)
-vu68.Font = Enum.Font.Michroma
-vu68.TextSize = 18
-vu68.TextXAlignment = Enum.TextXAlignment.Center
-vu68.Parent = vu65
-
-local vu69 = Instance.new('TextButton')
-
-vu69.Size = UDim2.new(0, 40, 0, 40)
-vu69.Position = UDim2.new(1, -40, 0, 0)
-vu69.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
-vu69.Text = 'x'
-vu69.TextColor3 = Color3.fromRGB(255, 255, 255)
-vu69.Font = Enum.Font.Michroma
-vu69.TextSize = 18
-vu69.Parent = vu65
-
-vu69.MouseEnter:Connect(function()
-    vu69.BackgroundColor3 = Color3.fromRGB(120, 0, 0)
-end)
-vu69.MouseLeave:Connect(function()
-    vu69.BackgroundColor3 = Color3.fromRGB(80, 80, 80)
-end)
-vu69.MouseButton1Click:Connect(function()
-    vu64:Destroy()
-    vu57:Destroy()
-end)
-
-local vu70 = Instance.new('TextButton')
-
-vu70.Size = UDim2.new(0, 40, 0, 40)
-vu70.Position = UDim2.new(1, -80, 0, 0)
-vu70.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
-vu70.Text = '-'
-vu70.TextColor3 = Color3.fromRGB(255, 255, 255)
-vu70.Font = Enum.Font.Michroma
-vu70.TextSize = 24
-vu70.Parent = vu65
-
-vu70.MouseEnter:Connect(function()
-    vu70.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
-end)
-vu70.MouseLeave:Connect(function()
-    vu70.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
-end)
-
-local vu71 = false
-local vu72 = vu65.Size
-local vu73 = UDim2.new(0, 340, 0, 40)
-local vu74 = {}
-
-local function vu81()
-    vu74 = {}
-
-    local v75 = vu65
-    local v76, v77, v78 = ipairs(v75:GetDescendants())
-
-    while true do
-        local v79
-
-        v78, v79 = v76(v77, v78)
-
-        if v78 == nil then
-            break
+    if getgenv().AntiAFK_Connections then
+        for _, conn in pairs(getgenv().AntiAFK_Connections) do
+            conn:Disconnect()
         end
-        if v79:IsA('GuiObject') then
-            local v80 = {
-                Visible = v79.Visible,
-                BackgroundTransparency = v79.BackgroundTransparency,
-                BackgroundColor3 = v79.BackgroundColor3,
-                Size = v79.Size,
+        getgenv().AntiAFK_Connections = nil
+    end
+    wait(0.1)
+    if SoundService:FindFirstChild('AfkEvent') then
+        SoundService:FindFirstChild('AfkEvent').Parent = ReplicatedStorage
+    end
+    wait(0.1)
+    SoundService:FindFirstChild('afkEnable').Parent = PlayerScripts
+end
+
+end,})
+wait()
+if getgenv().Use_Getconnections or getgenv().Use_VirtualUser then
+getgenv().antiAFK_Toggle:Set(false)
+end
+wait()
+getgenv().NoWalkingOrJumpingSounds = Tab2:CreateToggle({
+Name = 'Disable Footstep/Walking Sounds',
+CurrentValue = false,
+Flag = 'NoMoreWalkingSounds',
+Callback = function(doCharacterSounds)
+if doCharacterSounds then
+SoundService:FindFirstChild("Footsteps").Volume = 0
+for _, v in ipairs(SoundService:FindFirstChild("Footsteps"):GetDescendants()) do
+if v:IsA("Sound") then
+v.Volume = 0
+end
+end
+else
+SoundService:FindFirstChild("Footsteps").Volume = 1
+for _, v in ipairs(SoundService:FindFirstChild("Footsteps"):GetDescendants()) do
+if v:IsA("Sound") then
+v.Volume = 1
+end
+end
+end
+end,})
+wait()
+if SoundService:FindFirstChild("Footsteps"):FindFirstChild("Basalt").Volume == 0 then
+getgenv().NoWalkingOrJumpingSounds:Set(false)
+wait(0.2)
+SoundService:FindFirstChild("Footsteps").Volume = 1
+for _, v in ipairs(SoundService:FindFirstChild("Footsteps"):GetDescendants()) do
+if v:IsA("Sound") then
+v.Volume = 1
+end
+end
+end
+wait(0.1)
+getgenv().NoJumpCooldownToggle = Tab2:CreateToggle({
+Name = 'Disable Jump Cooldown',
+CurrentValue = false,
+Flag = 'ezBypassJumpCooldowns',
+Callback = function(bypassingJumpCooldown)
+if bypassingJumpCooldown then
+getgenv().JumpCooldown_Bypass = true
+local Jump_2 = Character:FindFirstChild('JumpCooldown2')
+if not Jump_2 then
+getgenv().NoJumpCooldownToggle:Set(false)
+return notify("Failure:", "JumpCooldown2 does not exist in Character!", 5)
+end
+local Jump = Character:FindFirstChild('JumpCooldown')
+if not Jump then
+getgenv().NoJumpCooldownToggle:Set(false)
+return notify("Failure:", "JumpCooldown does not exist in Character!", 5)
+end
+wait()
+if Jump_2 and Jump_2:IsA("LocalScript") then
+Character:FindFirstChild("JumpCooldown2").Disabled = true
+wait(0.2)
+Character:FindFirstChild('JumpCooldown2'):Destroy()
+end
+if Jump and Jump:IsA("LocalScript") then
+Character:FindFirstChild('JumpCooldown'):Destroy()
+end
+else
+getgenv().JumpCooldown_Bypass = false
+end
+end,})
+wait()
+if not Character:FindFirstChild('JumpCooldown2') then
+getgenv().NoJumpCooldownToggle:Set(false)
+end
+wait()
+if getgenv().Jump_Connection then
+print('Connection is enabled, disconnecting...')
+wait()
+getgenv().Jump_Connection:Disconnect()
+getgenv().Jump_Connection = nil
+end
+wait(0.1)
+getgenv().RespawnCharacterFast = Tab2:CreateButton({
+Name = 'Respawn (fast)',
+Callback = function()
+loadCharRemote:FireServer()
+end,})
+getgenv().ChooseADifferentTeam = Tab1:CreateDropdown({
+Name = 'Choose a Team',
+Options = getgenv().All_Teams,
+CurrentOption = 'Team',
+MultipleOptions = false,
+Flag = 'chooseAnotherTeamRemote',
+Callback = function(theTeamChosen)
+local another_team = theTeamChosen and theTeamChosen[1] or theTeamChosen
+local Get_Team = Teams:FindFirstChild(another_team)
+TeamEvent:FireServer(Get_Team.TeamColor)
+
+end,})
+getgenv().TeleportToPurchaseCarMenu = Tab6:CreateButton({
+Name = 'TP To Purchase Vehicle Menu',
+Callback = function()
+local DealershipPart = Workspace:FindFirstChild('DealershipPart')
+if not DealershipPart then return end
+Character:PivotTo(DealershipPart:GetPivot())
+
+end,})
+local RAINBOW_COLORS = {
+Color3.fromHSV(0/360, 1, 1), -- Red
+Color3.fromHSV(30/360, 1, 1), -- Orange
+Color3.fromHSV(60/360, 1, 1), -- Yellow
+Color3.fromHSV(120/360, 1, 1), -- Green
+Color3.fromHSV(240/360, 1, 1), -- Blue
+Color3.fromHSV(270/360, 1, 1), -- Indigo
+Color3.fromHSV(300/360, 1, 1), -- Violet
+}
+getgenv().MoreRainbowCarColors = Tab3:CreateToggle({
+Name = "Full Rainbow Car (FE, Needs GamePass)",
+CurrentValue = false,
+Flag = "MainFullCarColoring",
+Callback = function(full_rainbow_fe_car)
+local function request_vehicle()
+for _, v in pairs(Cars:GetChildren()) do
+if v:FindFirstChild('PlayerLoc').Value == LocalPlayer then
+return v
+end
+end
+return nil
+end
+wait(0.1)
+local Player_Vehicle = request_vehicle()
+if not Player_Vehicle then
+    getgenv().Full_RGB_Car_Colors = false
+    getgenv().MoreRainbowCarColors:Set(false)
+    return getgenv().notify("Failure:", "You have not spawned a vehicle, spawn one!", 5)
+end
+
+if full_rainbow_fe_car then
+    getgenv().Full_RGB_Car_Colors = true
+    while getgenv().Full_RGB_Car_Colors == true do
+        for _, color in ipairs(RAINBOW_COLORS) do
+            if not getgenv().Full_RGB_Car_Colors then break end
+            local args = {
+                [1] = 'UpdateColor',
+                [2] = Player_Vehicle:FindFirstChild('Body'):FindFirstChild('Main'):FindFirstChild('Color'),
+                [3] = color.R * 255,
+                [4] = color.G * 255,
+                [5] = color.B * 255,
             }
-
-            if v79:IsA('TextLabel') or (v79:IsA('TextButton') or v79:IsA('TextBox')) then
-                v80.TextTransparency = v79.TextTransparency
-                v80.TextColor3 = v79.TextColor3
-            end
-            if v79:IsA('ImageLabel') or v79:IsA('ImageButton') then
-                v80.ImageTransparency = v79.ImageTransparency
-                v80.ImageColor3 = v79.ImageColor3
-            end
-
-            vu74[v79] = v80
+            Player_Vehicle:FindFirstChild('Prop_FE'):FireServer(unpack(args))
+            wait(0.1)
         end
     end
+else
+    getgenv().Full_RGB_Car_Colors = false
+    wait(0.1)
 end
 
-vu70.MouseButton1Click:Connect(function()
-    if vu71 then
-        vu71 = false
-
-        pcall(function()
-            local v82 = {Size = vu72}
-
-            vu23:Create(vu65, TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), v82):Play()
-        end)
-        task.delay(0.25, function()
-            local v83, v84, v85 = pairs(vu74)
-
-            while true do
-                local vu86, vu87 = v83(v84, v85)
-
-                if vu86 == nil then
-                    break
-                end
-
-                v85 = vu86
-
-                if vu86 and (vu86.Parent and (vu86:IsDescendantOf(vu65) and (vu86 ~= vu68 and (vu86 ~= vu70 and vu86 ~= vu69)))) then
-                    vu86.Visible = vu87.Visible
-                    vu86.BackgroundColor3 = vu87.BackgroundColor3
-                    vu86.Size = vu87.Size
-
-                    local vu88 = {
-                        BackgroundTransparency = vu87.BackgroundTransparency or 0,
-                    }
-
-                    if vu87.TextTransparency ~= nil and (vu86:IsA('TextLabel') or (vu86:IsA('TextButton') or vu86:IsA('TextBox'))) then
-                        vu88.TextTransparency = vu87.TextTransparency
-
-                        if vu87.TextColor3 then
-                            pcall(function()
-                                vu86.TextColor3 = vu87.TextColor3
-                            end)
-                        end
-                    end
-                    if vu87.ImageTransparency ~= nil and (vu86:IsA('ImageLabel') or vu86:IsA('ImageButton')) then
-                        vu88.ImageTransparency = vu87.ImageTransparency
-
-                        if vu87.ImageColor3 then
-                            pcall(function()
-                                vu86.ImageColor3 = vu87.ImageColor3
-                            end)
-                        end
-                    end
-                    if next(vu88) then
-                        pcall(function()
-                            vu23:Create(vu86, TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), vu88):Play()
-                        end)
-                    end
-                end
-            end
-        end)
-    else
-        vu81()
-
-        vu71 = true
-
-        local v89, v90, v91 = pairs(vu74)
-
-        while true do
-            local vu92, _ = v89(v90, v91)
-
-            if vu92 == nil then
-                break
-            end
-
-            v91 = vu92
-
-            if vu92 and (vu92.Parent and (vu92:IsDescendantOf(vu65) and (vu92 ~= vu68 and (vu92 ~= vu70 and vu92 ~= vu69)))) then
-                local vu93 = {BackgroundTransparency = 1}
-
-                if vu92:IsA('TextLabel') or (vu92:IsA('TextButton') or vu92:IsA('TextBox')) then
-                    vu93.TextTransparency = 1
-                end
-                if vu92:IsA('ImageLabel') or vu92:IsA('ImageButton') then
-                    vu93.ImageTransparency = 1
-                end
-                if next(vu93) then
-                    pcall(function()
-                        vu23:Create(vu92, TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), vu93):Play()
-                    end)
-                    task.delay(0.15, function()
-                        if vu92 and vu92.Parent then
-                            vu92.Visible = false
-                        end
-                    end)
-                else
-                    vu92.Visible = false
-                end
-            end
+end,})
+getgenv().RainbowCarFE = Tab3:CreateToggle({
+Name = 'Rainbow Car (FE, No GamePass needed!)',
+CurrentValue = false,
+Flag = 'rainbowCarFEScript',
+Callback = function(theUltimateRainbowVehicle)
+local function request_vehicle()
+for _, v in pairs(Cars:GetChildren()) do
+if v:FindFirstChild('PlayerLoc').Value == LocalPlayer then
+return v
+end
+end
+return nil
+end
+wait(0.1)
+local Player_Vehicle = request_vehicle()
+if theUltimateRainbowVehicle then
+    if not Player_Vehicle then
+        getgenv().RainbowCarFE:Set(false)
+        return getgenv().notify("Failure", "Please spawn a Vehicle first.", 6)
+    end
+    wait()
+    getgenv().Rainbow_Vehicle = true
+    local Hue = 0
+    while getgenv().Rainbow_Vehicle == true do
+        wait(0.05) -- Adjust this value for speed of gradient
+        Hue = Hue + 0.01 -- Adjust this value for smoothness
+        if Hue >= 1 then
+            Hue = 0
         end
-
-        pcall(function()
-            local v94 = {Size = vu73}
-
-            vu23:Create(vu65, TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), v94):Play()
-        end)
+        local color = Color3.fromHSV(Hue, 1, 1)
+        local args = {
+            [1] = 'UpdateColor',
+            [2] = Player_Vehicle:FindFirstChild('Body'):FindFirstChild('Main'):FindFirstChild('Color'),
+            [3] = color.R * 255,
+            [4] = color.G * 255,
+            [5] = color.B * 255,
+        }
+        Player_Vehicle:FindFirstChild('Prop_FE'):FireServer(unpack(args))
     end
-end)
-
-local vu95 = false
-local vu96 = false
-local vu97 = nil
-local vu98 = nil
-local vu99 = nil
-local vu100 = Instance.new('Frame')
-
-vu100.Size = UDim2.new(0, 200, 0, 100)
-vu100.Position = UDim2.new(0, vu65.AbsolutePosition.X + vu65.AbsoluteSize.X + 10, 0, vu65.AbsolutePosition.Y)
-vu100.AnchorPoint = Vector2.new(0, 0)
-vu100.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
-vu100.BackgroundTransparency = 1
-vu100.Visible = false
-vu100.Parent = vu65.Parent
-Instance.new('UICorner', vu100).CornerRadius = UDim.new(0, 10)
-
-local v101 = Instance.new('TextLabel')
-
-v101.Size = UDim2.new(1, 0, 0, 30)
-v101.Position = UDim2.new(0, 0, 0, 5)
-v101.BackgroundTransparency = 1
-v101.Text = 'Secret Missile Speed'
-v101.TextColor3 = Color3.fromRGB(255, 255, 255)
-v101.Font = Enum.Font.Michroma
-v101.TextSize = 14
-v101.Parent = vu100
-
-local vu102 = Instance.new('TextBox')
-
-vu102.Size = UDim2.new(0.9, 0, 0, 35)
-vu102.Position = UDim2.new(0.05, 0, 0, 45)
-vu102.PlaceholderText = 'Enter custom speed...'
-vu102.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
-vu102.TextColor3 = Color3.fromRGB(255, 255, 255)
-vu102.Font = Enum.Font.Michroma
-vu102.TextSize = 16
-vu102.ClearTextOnFocus = false
-vu102.Parent = vu100
-Instance.new('UICorner', vu102).CornerRadius = UDim.new(0, 6)
-
-vu102.Focused:Connect(function()
-    vu102.Text = ''
-end)
-vu102.FocusLost:Connect(function(p103)
-    if p103 then
-        local v104 = tonumber(vu102.Text)
-
-        if v104 then
-            vu28 = v104
-            vu102.Text = 'Speed: ' .. tostring(v104)
-        else
-            vu102.Text = 'Invalid'
-
-            task.wait(0.8)
-
-            vu102.Text = ''
-        end
-    end
-end)
-
-local function vu106()
-    vu95 = not vu95
-
-    if vu95 then
-        vu100.Visible = true
-
-        vu23:Create(vu100, TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-            Position = UDim2.new(0, vu65.AbsolutePosition.X + vu65.AbsoluteSize.X + 10, 0, vu65.AbsolutePosition.Y),
-            BackgroundTransparency = 0,
-        }):Play()
-    else
-        local v105 = vu23:Create(vu100, TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {BackgroundTransparency = 1})
-
-        v105:Play()
-        v105.Completed:Wait()
-
-        vu100.Visible = false
-    end
+else
+    getgenv().Rainbow_Vehicle = false
+    wait(0.1)
+    getgenv().Rainbow_Vehicle = false
+    wait(0.1)
+    getgenv().Rainbow_Vehicle = false
 end
 
-vu21.InputBegan:Connect(function(p107, p108)
-    if not p108 then
-        if p107.KeyCode == Enum.KeyCode.Equals then
-            vu106()
-        end
-    end
-end)
-
-local function vu111(p109)
-    local v110 = p109.Position - vu97
-
-    vu100.Position = UDim2.new(vu98.X.Scale, vu98.X.Offset + v110.X, vu98.Y.Scale, vu98.Y.Offset + v110.Y)
+end,})
+wait()
+if getgenv().Rainbow_Vehicle or getgenv().Rainbow_Vehicle == true then
+getgenv().RainbowCarFE:Set(false)
+end
+getgenv().RemoveRain = Tab1:CreateToggle({
+Name = "Remove Rain",
+CurrentValue = false,
+Flag = "temporarilyRemoveRainToggle",
+Callback = function(theRainGone)
+if theRainGone then
+getgenv().swapped_rain_stuff = true
+wait()
+if Workspace:FindFirstChild("thunder1") then
+Workspace:FindFirstChild("thunder1").Parent = AssetService
+end
+if Workspace:FindFirstChild("thunder2") then
+Workspace:FindFirstChild("thunder2").Parent = AssetService
+end
+if Workspace:FindFirstChild("thunder3") then
+Workspace:FindFirstChild("thunder3").Parent = AssetService
+end
+if Workspace:FindFirstChild("thunder4") then
+Workspace:FindFirstChild("thunder4").Parent = AssetService
+end
+if Workspace:FindFirstChild("thunder5") then
+Workspace:FindFirstChild("thunder5").Parent = AssetService
+end
+if Workspace:FindFirstChild("thunder6") then
+Workspace:FindFirstChild("thunder6").Parent = AssetService
+end
+if Workspace:FindFirstChild("rainStorage") then
+Workspace:FindFirstChild("rainStorage").Parent = AssetService
+end
+if PlayerScripts:FindFirstChild("RainScript") then
+PlayerScripts:FindFirstChild("RainScript").Parent = AssetService
+end
+if ReplicatedStorage:FindFirstChild("Miscs") and ReplicatedStorage:FindFirstChild("Miscs"):FindFirstChild("Rain") then
+ReplicatedStorage:FindFirstChild("Miscs"):FindFirstChild("Rain").Parent = AssetService
+end
+else
+getgenv().swapped_rain_stuff = false
+wait(0.1)
+if AssetService:FindFirstChild("thunder1") then
+AssetService:FindFirstChild("thunder1").Parent = Workspace
+end
+if AssetService:FindFirstChild("thunder2") then
+AssetService:FindFirstChild("thunder2").Parent = Workspace
+end
+if AssetService:FindFirstChild("thunder3") then
+AssetService:FindFirstChild("thunder3").Parent = Workspace
+end
+if AssetService:FindFirstChild("thunder4") then
+AssetService:FindFirstChild("thunder4").Parent = Workspace
+end
+if AssetService:FindFirstChild("thunder5") then
+AssetService:FindFirstChild("thunder5").Parent = Workspace
+end
+if AssetService:FindFirstChild("thunder6") then
+AssetService:FindFirstChild("thunder6").Parent = Workspace
+end
+if AssetService:FindFirstChild("rainStorage") then
+AssetService:FindFirstChild("rainStorage").Parent = Workspace
+end
+if AssetService:FindFirstChild("RainScript") then
+AssetService:FindFirstChild("RainScript").Parent = PlayerScripts
+end
+if AssetService:FindFirstChild("Rain") then
+AssetService:FindFirstChild("Rain").Parent = ReplicatedStorage:FindFirstChild("Miscs")
+end
+end
+end,})
+wait()
+if getgenv().swapped_rain_stuff or getgenv().swapped_rain_stuff == true then
+getgenv().RemoveRain:Set(false)
+if AssetService:FindFirstChild("thunder1") then
+AssetService:FindFirstChild("thunder1").Parent = Workspace
+end
+if AssetService:FindFirstChild("thunder2") then
+AssetService:FindFirstChild("thunder2").Parent = Workspace
+end
+if AssetService:FindFirstChild("thunder3") then
+AssetService:FindFirstChild("thunder3").Parent = Workspace
+end
+if AssetService:FindFirstChild("thunder4") then
+AssetService:FindFirstChild("thunder4").Parent = Workspace
+end
+if AssetService:FindFirstChild("thunder5") then
+AssetService:FindFirstChild("thunder5").Parent = Workspace
+end
+if AssetService:FindFirstChild("thunder6") then
+AssetService:FindFirstChild("thunder6").Parent = Workspace
+end
+if AssetService:FindFirstChild("rainStorage") then
+AssetService:FindFirstChild("rainStorage").Parent = Workspace
+end
+if AssetService:FindFirstChild("RainScript") then
+AssetService:FindFirstChild("RainScript").Parent = PlayerScripts
+end
+if AssetService:FindFirstChild("Rain") then
+AssetService:FindFirstChild("Rain").Parent = ReplicatedStorage:FindFirstChild("Miscs")
+end
+end
+getgenv().playable_audio_id = "1"
+wait(0.1)
+getgenv().PlayAnAudioID = Tab3:CreateInput({
+Name = "Set Audio ID",
+CurrentValue = "ID Here",
+PlaceholderText = "ID Here",
+RemoveTextAfterFocusLost = true,
+Flag = "audioIDInput",
+Callback = function(theAudioID)
+local function request_vehicle()
+for _, v in pairs(Cars:GetChildren()) do
+if v:FindFirstChild('PlayerLoc').Value == LocalPlayer then
+return v
+end
+end
+return nil
+end
+wait(0.1)
+local Player_Vehicle = request_vehicle()
+if not Player_Vehicle then
+    getgenv().PlayAnAudioID:Set("ID Here")
+    return getgenv().notify("Failure", "Please spawn a Vehicle first.", 6)
 end
 
-vu100.InputBegan:Connect(function(pu112)
-    if pu112.UserInputType == Enum.UserInputType.MouseButton1 or pu112.UserInputType == Enum.UserInputType.Touch then
-        vu96 = true
-        vu97 = pu112.Position
-        vu98 = vu100.Position
-
-        pu112.Changed:Connect(function()
-            if pu112.UserInputState == Enum.UserInputState.End then
-                vu96 = false
-            end
-        end)
-    end
-end)
-vu100.InputChanged:Connect(function(p113)
-    if p113.UserInputType == Enum.UserInputType.MouseMovement or p113.UserInputType == Enum.UserInputType.Touch then
-        vu99 = p113
-    end
-end)
-vu21.InputChanged:Connect(function(p114)
-    if p114 == vu99 and vu96 then
-        vu111(p114)
-    end
-end)
-
-local vu115 = {
-    Missile = Instance.new('Frame'),
-    Extra = Instance.new('Frame'),
-}
-local v116, v117, v118 = pairs(vu115)
-local vu119 = vu64
-local vu120 = vu24
-local vu121 = vu42
-local vu122 = vu41
-local vu123 = vu20
-local vu124 = vu57
-local vu125 = vu28
-local vu126 = vu23
-local v127 = vu65
-
-while true do
-    local v128
-
-    v118, v128 = v116(v117, v118)
-
-    if v118 == nil then
-        break
-    end
-
-    v128.Size = UDim2.new(1, -20, 1, -80)
-    v128.Position = UDim2.new(0, 10, 0, 45)
-    v128.BackgroundTransparency = 1
-    v128.Visible = v118 == 'Missile'
-    v128.Parent = v127
+getgenv().playable_audio_id = tostring(theAudioID)
+local AChassis_GUI = PlayerGui:FindFirstChild("A-Chassis Interface")
+local Radio_UI = AChassis_GUI:FindFirstChild("RadioUI")
+local ownRadio_Frame = Radio_UI:FindFirstChild("ownRadio")
+local ownID_TextLabel = ownRadio_Frame:FindFirstChild("ownID")
+ownID_TextLabel.Text = getgenv().playable_audio_id
+if not request_vehicle():FindFirstChild("Body") then
+    return notify("Failure:", "Body was not found inside: "..tostring(request_vehicle().Name).." (broken)!", 5)
 end
 
-local vu129 = Instance.new('Frame')
-
-vu129.Size = UDim2.new(1, -20, 0, 40)
-vu129.Position = UDim2.new(0, 10, 1, -50)
-vu129.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
-vu129.BorderSizePixel = 0
-vu129.Parent = v127
-Instance.new('UICorner', vu129).CornerRadius = UDim.new(0, 10)
-
-local function v143(p130, p131, pu132)
-    local vu133 = Instance.new('TextButton')
-
-    vu133.Size = UDim2.new(0.5, -5, 1, -10)
-    vu133.Position = UDim2.new(p131, 5, 0, 5)
-    vu133.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
-    vu133.Text = p130
-    vu133.TextColor3 = Color3.fromRGB(220, 220, 220)
-    vu133.Font = Enum.Font.Michroma
-    vu133.TextSize = 16
-    vu133.AutoButtonColor = false
-    vu133.Parent = vu129
-    Instance.new('UICorner', vu133).CornerRadius = UDim.new(0, 8)
-
-    vu133.MouseEnter:Connect(function()
-        vu133.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
-    end)
-    vu133.MouseLeave:Connect(function()
-        vu133.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
-    end)
-    vu133.MouseButton1Click:Connect(function()
-        local v134, v135, v136 = pairs(vu115)
-
-        while true do
-            local v137
-
-            v136, v137 = v134(v135, v136)
-
-            if v136 == nil then
-                break
-            end
-
-            v137.Visible = v136 == pu132
-        end
-
-        local v138 = vu129
-        local v139, v140, v141 = ipairs(v138:GetChildren())
-
-        while true do
-            local v142
-
-            v141, v142 = v139(v140, v141)
-
-            if v141 == nil then
-                break
-            end
-            if v142:IsA('TextButton') then
-                v142.TextColor3 = Color3.fromRGB(220, 220, 220)
-                v142.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
-            end
-        end
-
-        vu133.TextColor3 = Color3.fromRGB(0, 120, 255)
-        vu133.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
-    end)
-
-    return vu133
+if not request_vehicle():FindFirstChild("Body"):FindFirstChild("campos") then
+    return notify("Failure:", "'campos' was not found inside Body inside: "..tostring(request_vehicle().Name).."!", 5)
 end
 
-v143('Missile', 0, 'Missile')
-v143('Extra', 0.5, 'Extra')
+request_vehicle():WaitForChild("Body"):WaitForChild("campos"):WaitForChild("radioTog").Value = true
 
-local function vu153(p144, p145, p146, p147)
-    local v148 = Instance.new('Frame')
-
-    v148.Size = UDim2.new(1, -20, 0, 30)
-    v148.Position = UDim2.new(0, 10, 0, p145)
-    v148.BackgroundTransparency = 1
-    v148.Parent = p146
-
-    local v149 = Instance.new('TextButton')
-
-    v149.Size = UDim2.new(0, 24, 0, 24)
-    v149.Position = UDim2.new(0, 0, 0.5, -12)
-    v149.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
-    v149.Text = ''
-    v149.Parent = v148
-    Instance.new('UICorner', v149).CornerRadius = UDim.new(0, 4)
-
-    local vu150 = Instance.new('Frame')
-
-    vu150.Size = UDim2.new(1, 0, 1, 0)
-    vu150.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
-    vu150.Parent = v149
-
-    local v151 = Instance.new('TextLabel')
-
-    v151.Size = UDim2.new(1, -30, 1, 0)
-    v151.Position = UDim2.new(0, 30, 0, 0)
-    v151.BackgroundTransparency = 1
-    v151.TextColor3 = Color3.fromRGB(255, 255, 255)
-    v151.Font = Enum.Font.Michroma
-    v151.TextSize = 16
-    v151.TextXAlignment = Enum.TextXAlignment.Left
-    v151.Text = p144
-    v151.Parent = v148
-
-    local _ = not (p147 == nil)
-    local vu152 = p147
-
-    vu150.Visible = vu152
-
-    v149.MouseButton1Click:Connect(function()
-        vu152 = not vu152
-        vu150.Visible = vu152
-    end)
-
-    return function()
-        return vu152
-    end
+end,})
+getgenv().PlayAudioID = Tab3:CreateToggle({
+Name = "Play Set Audio",
+CurrentValue = false,
+Flag = "TheAudioPlaying",
+Callback = function(whatAudioWePlaying)
+local function request_vehicle()
+for _, v in pairs(Cars:GetChildren()) do
+if v:FindFirstChild('PlayerLoc').Value == LocalPlayer then
+return v
 end
-
-local v154 = Instance.new('TextBox')
-
-v154.Size = UDim2.new(1, -20, 0, 35)
-v154.Position = UDim2.new(0, -5555, 0, -5555)
-v154.PlaceholderText = 'fuck plottingit u if you see this'
-v154.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
-v154.TextColor3 = Color3.new(1, 1, 1)
-v154.ClearTextOnFocus = false
-v154.Font = Enum.Font.Michroma
-v154.TextSize = 16
-v154.Parent = vu115.Missile
-Instance.new('UICorner', v154).CornerRadius = UDim.new(0, 8)
-
-local vu155 = Instance.new('TextLabel')
-
-vu155.Size = UDim2.new(1, -20, 0, 20)
-vu155.Position = UDim2.new(0, 10, 0, 50)
-vu155.BackgroundTransparency = 1
-vu155.TextColor3 = Color3.fromRGB(150, 150, 150)
-vu155.Font = Enum.Font.Michroma
-vu155.TextXAlignment = Enum.TextXAlignment.Left
-vu155.TextSize = 14
-vu155.Parent = vu115.Missile
-
-local function v160(p156, p157, p158)
-    local vu159 = Instance.new('TextButton')
-
-    vu159.Size = UDim2.new(1, -20, 0, 35)
-    vu159.Position = UDim2.new(0, 10, 0, p157)
-    vu159.Text = p156
-    vu159.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
-    vu159.TextColor3 = Color3.new(1, 1, 1)
-    vu159.Font = Enum.Font.Michroma
-    vu159.TextSize = 16
-    vu159.Parent = p158
-    Instance.new('UICorner', vu159).CornerRadius = UDim.new(0, 8)
-
-    vu159.MouseEnter:Connect(function()
-        vu159.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
-    end)
-    vu159.MouseLeave:Connect(function()
-        vu159.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
-    end)
-
-    return vu159
 end
-
-local v161 = v160('Launch Aircraft', 80, vu115.Missile)
-local vu162 = v160('View Missile', 125, vu115.Missile)
-local v163 = Instance.new('Frame')
-
-v163.Size = UDim2.new(1, -20, 0, 30)
-v163.Position = UDim2.new(0, 10, 0, 170)
-v163.BackgroundTransparency = 1
-v163.Parent = vu115.Missile
-
-local vu164 = Instance.new('Frame')
-
-vu164.Size = UDim2.new(0.5, -5, 1, 0)
-vu164.Position = UDim2.new(0, 0, 0, 0)
-vu164.BackgroundTransparency = 1
-vu164.Parent = v163
-
-local vu165 = (function()
-    return vu153('Auto Detonate', 0, vu164, true)
-end)()
-local vu166 = Instance.new('Frame')
-
-vu166.Size = UDim2.new(0.5, -5, 1, 0)
-vu166.Position = UDim2.new(0.5, 5, 0, 0)
-vu166.BackgroundTransparency = 1
-vu166.Parent = v163
-
-local vu167 = (function()
-    return vu153('No Collision', 0, vu166, false)
-end)()
-local vu168 = vu153('Missile ESP', 20, vu115.Extra, false)
-local vu169 = vu153('Target ESP', 60, vu115.Extra, false)
-local vu170 = vu153('Missile Trail', 140, vu115.Extra, false)
-local vu171 = vu153('Name ESP', 100, vu115.Extra, false)
-local vu172 = {}
-
-local function vu178(p173)
-    if p173 ~= vu120 then
-        if vu172[p173] then
-            return
-        else
-            local v174 = p173.Character
-
-            if v174 then
-                local v175 = v174:FindFirstChild('Head')
-
-                if v175 then
-                    local v176 = Instance.new('BillboardGui')
-
-                    v176.Name = 'NameESP'
-                    v176.Adornee = v175
-                    v176.Size = UDim2.new(0, 200, 0, 50)
-                    v176.AlwaysOnTop = true
-                    v176.MaxDistance = 10000
-                    v176.Parent = vu119
-
-                    local v177 = Instance.new('TextLabel')
-
-                    v177.Size = UDim2.new(1, 0, 1, 0)
-                    v177.BackgroundTransparency = 1
-                    v177.Text = p173.Name
-                    v177.TextColor3 = vu32
-                    v177.Font = Enum.Font.Michroma
-                    v177.TextSize = 14
-                    v177.Parent = v176
-                    v177.TextStrokeTransparency = 0
-                    v177.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
-                    vu172[p173] = v176
-                end
-            else
-                return
-            end
-        end
-    else
-        return
-    end
+return nil
 end
-local function vu180(p179)
-    if vu172[p179] then
-        vu172[p179]:Destroy()
-
-        vu172[p179] = nil
+wait(0.1)
+local Player_Vehicle = request_vehicle()
+if whatAudioWePlaying then
+    if not Player_Vehicle then
+        getgenv().PlayAudioID:Set(false)
+        return getgenv().notify("Failure", "Please spawn a Vehicle first.", 6)
     end
-end
-
-vu19.RenderStepped:Connect(function()
-    if vu171() then
-        local v181 = vu18
-        local v182, v183, v184 = ipairs(v181:GetPlayers())
-
-        while true do
-            local v185
-
-            v184, v185 = v182(v183, v184)
-
-            if v184 == nil then
-                break
-            end
-            if v185 ~= vu120 then
-                if v185.Character and v185.Character:FindFirstChild('Head') then
-                    if not vu172[v185] then
-                        vu178(v185)
-                    end
-                else
-                    vu180(v185)
-                end
-            end
-        end
-    else
-        local v186, v187, v188 = pairs(vu172)
-
-        while true do
-            local v189
-
-            v188, v189 = v186(v187, v188)
-
-            if v188 == nil then
-                break
-            end
-
-            v189:Destroy()
-        end
-
-        table.clear(vu172)
-    end
-end)
-vu18.PlayerRemoving:Connect(function(p190)
-    vu180(p190)
-end)
-
-local function vu221(p191, p192, p193, pu194, p195)
-    local v196 = Instance.new('Frame')
-
-    v196.Size = UDim2.new(1, -20, 0, 30)
-    v196.Position = UDim2.new(0, 10, 0, p192)
-    v196.BackgroundTransparency = 1
-    v196.Parent = p193
-
-    local v197 = Instance.new('TextLabel')
-
-    v197.Size = UDim2.new(0.5, -10, 1, 0)
-    v197.Position = UDim2.new(0, 0, 0, 0)
-    v197.BackgroundTransparency = 1
-    v197.Text = p191
-    v197.TextColor3 = Color3.fromRGB(255, 255, 255)
-    v197.Font = Enum.Font.Michroma
-    v197.TextSize = 14
-    v197.TextXAlignment = Enum.TextXAlignment.Left
-    v197.Parent = v196
-
-    local vu198 = Instance.new('TextButton')
-
-    vu198.Size = UDim2.new(0.5, 0, 1, 0)
-    vu198.Position = UDim2.new(0.5, 0, 0, 0)
-    vu198.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
-    vu198.TextColor3 = Color3.fromRGB(220, 220, 220)
-    vu198.Font = Enum.Font.Michroma
-    vu198.TextSize = 14
-    vu198.AutoButtonColor = false
-    vu198.Parent = v196
-    Instance.new('UICorner', vu198).CornerRadius = UDim.new(0, 6)
-    vu198.Text = pu194[p195 or 1].label
-
-    local vu199 = false
-    local vu200 = Instance.new('Frame')
-
-    vu200.Size = UDim2.new(1, -20, 0, 0)
-    vu200.Position = UDim2.new(0, 10, 0, 30)
-    vu200.BackgroundTransparency = 1
-    vu200.ClipsDescendants = true
-    vu200.Parent = p193
-    vu200.ZIndex = 50
-
-    local function vu202()
-        vu199 = not vu199
-
-        if vu199 then
-            local v201 = #pu194 * 28
-
-            vu200:TweenSize(UDim2.new(1, -20, 0, v201), Enum.EasingDirection.Out, Enum.EasingStyle.Quad, 0.15, true)
-        else
-            vu200:TweenSize(UDim2.new(1, -20, 0, 0), Enum.EasingDirection.Out, Enum.EasingStyle.Quad, 0.15, true)
-        end
-    end
-
-    vu198.MouseButton1Click:Connect(vu202)
-
-    local v203, v204, v205 = ipairs(pu194)
-    local v206 = vu200
-
-    while true do
-        local vu207
-
-        v205, vu207 = v203(v204, v205)
-
-        if v205 == nil then
-            break
-        end
-
-        local vu208 = Instance.new('TextButton')
-
-        vu208.Size = UDim2.new(1, 0, 0, 28)
-        vu208.Position = UDim2.new(0, 0, 0, (v205 - 1) * 28)
-        vu208.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
-        vu208.TextColor3 = Color3.fromRGB(230, 230, 230)
-        vu208.Font = Enum.Font.Michroma
-        vu208.TextSize = 14
-        vu208.Text = vu207.label
-        vu208.Parent = v206
-        vu208.ZIndex = 51
-        Instance.new('UICorner', vu208).CornerRadius = UDim.new(0, 6)
-
-        vu208.MouseEnter:Connect(function()
-            vu208.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
-        end)
-        vu208.MouseLeave:Connect(function()
-            vu208.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
-        end)
-        vu208.MouseButton1Click:Connect(function()
-            vu198.Text = vu207.label
-
-            vu202()
-
-            vu32 = vu207.color
-
-            local v209, v210, v211 = pairs(vu172)
-
-            while true do
-                local v212
-
-                v211, v212 = v209(v210, v211)
-
-                if v211 == nil then
-                    break
-                end
-
-                local v213 = v212:FindFirstChildOfClass('TextLabel')
-
-                if v213 then
-                    v213.TextColor3 = vu32
-                end
-            end
-
-            pcall(function()
-                destroyMissileTrailImmediate()
-            end)
-
-            if vu170() and (vu55 and vu55.Parent) then
-                pcall(function()
-                    createMissileTrailSystem()
-
-                    if TrailSystem.Trail then
-                        TrailSystem.Trail.Color = ColorSequence.new(vu32)
-                    end
-                end)
-            end
-        end)
-    end
-
-    return {
-        getSelected = function()
-            return vu198.Text
-        end,
-        setSelected = function(p214)
-            local v215 = math.clamp(p214, 1, #pu194)
-
-            vu198.Text = pu194[v215].label
-            vu32 = pu194[v215].color
-
-            local v216, v217, v218 = pairs(vu172)
-
-            while true do
-                local v219
-
-                v218, v219 = v216(v217, v218)
-
-                if v218 == nil then
-                    break
-                end
-
-                local v220 = v219:FindFirstChildOfClass('TextLabel')
-
-                if v220 then
-                    v220.TextColor3 = vu32
-                end
-            end
-        end,
+    wait()
+    getgenv().ok_boys_lets_play = true
+    local args = {
+        [1] = Player_Vehicle,
+        [2] = Player_Vehicle:WaitForChild("Body"):WaitForChild("campos"):WaitForChild("ownIDConfirm"),
+        [3] = getgenv().playable_audio_id
     }
+
+    ReplicatedStorage:WaitForChild("songControlEvent"):FireServer(unpack(args))
+else
+    getgenv().ok_boys_lets_play = false
+    Player_Vehicle:WaitForChild("Body"):WaitForChild("campos"):WaitForChild("radioTog").Value = false
+    wait(0.1)
+    local args = {
+        [1] = Player_Vehicle,
+        [2] = Player_Vehicle:WaitForChild("Body"):WaitForChild("campos"):WaitForChild("ownIDConfirm"),
+        [3] = "stop"
+    }
+
+    ReplicatedStorage:WaitForChild("songControlEvent"):FireServer(unpack(args))
 end
 
-vu221('Trail & Name Color:', 180, vu115.Extra, v25, 1)
-
-local vu222 = Instance.new('TextButton')
-
-vu222.Name = 'PVPServerHopButton'
-vu222.Size = UDim2.new(1, -20, 0, 35)
-vu222.Position = UDim2.new(0, 10, 1, -135)
-vu222.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
-vu222.TextColor3 = Color3.fromRGB(230, 230, 230)
-vu222.Font = Enum.Font.Michroma
-vu222.TextSize = 15
-vu222.Text = 'PVP Server Hop'
-vu222.Parent = vu115.Extra
-Instance.new('UICorner', vu222).CornerRadius = UDim.new(0, 6)
-
-vu222.MouseEnter:Connect(function()
-    vu222.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
-end)
-vu222.MouseLeave:Connect(function()
-    vu222.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
-end)
-vu222.MouseButton1Click:Connect(function()
-    vu222.Text = 'Finding PVP Server...'
-
-    task.wait(0.2)
-
-    local v223 = vu53()
-
-    if #v223 <= 0 then
-        vu222.Text = 'No servers found! Retry'
-
-        task.wait(2)
-
-        vu222.Text = 'PVP Server Hop'
-    else
-        local v224 = v223[math.random(1, #v223)]
-
-        vu222.Text = 'Teleporting...'
-
-        task.wait(0.2)
-        vu122:TeleportToPlaceInstance(vu121, v224.id, vu120)
+end,})
+getgenv().HornToggledOn = Tab3:CreateToggle({
+Name = "Toggle Horn",
+CurrentValue = false,
+Flag = "hornUpdatingToggle",
+Callback = function(theHornEnabled)
+local function request_vehicle()
+for _, v in pairs(Cars:GetChildren()) do
+if v:FindFirstChild('PlayerLoc').Value == LocalPlayer then
+return v
+end
+end
+return nil
+end
+wait(0.1)
+local Player_Vehicle = request_vehicle()
+if theHornEnabled then
+    if not Player_Vehicle then
+        getgenv().HornToggledOn:Set(false)
+        return getgenv().notify("Failure", "Please spawn a Vehicle first.", 6)
     end
-end)
-
-local vu225 = nil
-local vu226 = nil
-local vu227 = nil
-
-local function vu234()
-    local v228 = vu18
-    local v229, v230, v231 = ipairs(v228:GetPlayers())
-    local v232 = {}
-
-    while true do
-        local v233
-
-        v231, v233 = v229(v230, v231)
-
-        if v231 == nil then
-            break
-        end
-        if v233 ~= vu120 then
-            table.insert(v232, {
-                label = v233.Name,
-                color = Color3.fromRGB(200, 200, 200),
-            })
-        end
-    end
-
-    if #v232 == 0 then
-        table.insert(v232, {
-            label = 'No other players',
-            color = Color3.fromRGB(120, 120, 120),
-            disabled = true,
-        })
-    end
-
-    return v232
+    wait()
+    getgenv().car_horn = true
+    Player_Vehicle:WaitForChild("HornUpdate"):FireServer(true)
+else
+    getgenv().car_horn = false
+    Player_Vehicle:WaitForChild("HornUpdate"):FireServer(false)
 end
 
-(function()
-    if vu225 then
-        vu225:Destroy()
-    end
-
-    vu225 = Instance.new('Frame')
-    vu225.Size = UDim2.new(1, -20, 0, 30)
-    vu225.Position = UDim2.new(0, 10, 0, 10)
-    vu225.BackgroundTransparency = 1
-    vu225.Parent = vu115.Missile
-    vu226 = vu221('Target Player:', 0, vu225, vu234(), 1)
-
-    function vu226.getSelectedPlayer()
-        return vu18:FindFirstChild((vu226.getSelected()))
-    end
-end)()
-
-local function v237()
-    task.wait(0.1)
-
-    if vu226 then
-        if vu226.getSelected then
-            vu227 = vu226.getSelected()
-        end
-
-        local v235 = vu234()
-
-        if vu226.setOptions then
-            vu226.setOptions(v235)
-        else
-            local v236 = vu225.Parent
-
-            vu225:Destroy()
-
-            vu225 = Instance.new('Frame')
-            vu225.Size = UDim2.new(1, -20, 0, 30)
-            vu225.Position = UDim2.new(0, 10, 0, 10)
-            vu225.BackgroundTransparency = 1
-            vu225.Parent = v236
-            vu226 = vu221('Target Player:', 0, vu225, v235, 1)
-
-            function vu226.getSelectedPlayer()
-                return vu18:FindFirstChild((vu226.getSelected()))
-            end
-        end
-        if vu227 and vu18:FindFirstChild(vu227) then
-            vu226.setSelected(vu227)
-        elseif #v235 > 0 and not v235[1].disabled then
-            vu226.setSelected(v235[1].label)
-        end
-    end
+end,})
+wait()
+if getgenv().car_horn or getgenv().car_horn == true then
+getgenv().car_horn = false
+getgenv().HornToggledOn:Set(false)
+wait(0.1)
+if Player_Vehicle then
+Player_Vehicle:WaitForChild("HornUpdate"):FireServer(false)
+end
+end
+local Wait_Time
+local FuelAmount
+wait()
+getgenv().ModifyFuelAmountToBeRefilled = Tab3:CreateInput({
+Name = "Fuel Amount (For Loop)",
+CurrentValue = "Fuel",
+PlaceholderText = "Amount",
+RemoveTextAfterFocusLost = true,
+Flag = "ModifyingFuelAmountLooping",
+Callback = function(the_fuel_amount)
+FuelAmount = tonumber(the_fuel_amount)
+end,})
+getgenv().WaitTimeForFuelLoop = Tab3:CreateInput({
+Name = "Wait Time (To Refill Fuel)",
+CurrentValue = "Number",
+PlaceholderText = "Wait Time",
+RemoveTextAfterFocusLost = true,
+Flag = "ModifyWaitTimeForLoop",
+Callback = function(wait_time_here)
+Wait_Time = tonumber(wait_time_here)
+end,})
+getgenv().RefillCarFuelLoop = Tab3:CreateToggle({
+Name = "Refill Car Fuel Loop (Cost Money)",
+CurrentValue = false,
+Flag = "RefillingVehicleFuelLoop",
+Callback = function(refilling_car)
+local function request_vehicle()
+for _, v in pairs(Cars:GetChildren()) do
+if v:FindFirstChild('PlayerLoc').Value == LocalPlayer then
+return v
+end
+end
+return nil
+end
+wait(0.1)
+local Player_Vehicle = request_vehicle()
+if not Player_Vehicle then
+    getgenv().RefillCarFuelLoop:Set(false)
+    return getgenv().notify("Failure", "Could not find your Vehicle, spawn one.", 5)
 end
 
-vu18.PlayerAdded:Connect(v237)
-vu18.PlayerRemoving:Connect(v237)
-task.spawn(function()
-    while task.wait(0.15) do
-        if vu226 and vu226.getSelected then
-            vu26 = vu226.getSelectedPlayer()
-        end
-    end
-end)
-v161.MouseButton1Click:Connect(function()
-    local v238 = vu226.getSelected()
-    local v239 = v238 and v238 ~= 'No other players' and vu18:FindFirstChild(v238)
+if not ReplicatedStorage:FindFirstChild("fuelEvent") then
+    getgenv().notify("Failure:", "This might be patched!, read below:", 5)
+    return getgenv().notify("Failure:", "FuelEvent does not exist in ReplicatedStorage!", 5)
+end
 
-    if v239 then
-        vu26 = v239
-        vu27 = true
-        vu31 = tick()
-    end
-end)
+if not ReplicatedStorage:FindFirstChild("PetrolPrice") then
+    return getgenv().notify("Failure:", "PetrolPrice does not exist in RepliatedStorage (broken)!", 5)
+end
 
-local function v253(pu240, p241, p242, pu243, p244)
-    local vu245 = Instance.new('TextLabel')
-
-    vu245.Size = UDim2.new(1, -20, 0, 20)
-    vu245.Position = UDim2.new(0, 10, 0, p241)
-    vu245.BackgroundTransparency = 1
-    vu245.TextColor3 = Color3.new(1, 1, 1)
-    vu245.Font = Enum.Font.Michroma
-    vu245.TextSize = 14
-    vu245.Text = pu240 .. p244
-    vu245.TextXAlignment = Enum.TextXAlignment.Left
-    vu245.Parent = p242
-
-    local vu246 = Instance.new('TextButton')
-
-    vu246.Size = UDim2.new(1, -20, 0, 12)
-    vu246.Position = UDim2.new(0, 10, 0, p241 + 22)
-    vu246.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
-    vu246.Text = ''
-    vu246.Parent = p242
-    Instance.new('UICorner', vu246).CornerRadius = UDim.new(0, 6)
-
-    local vu247 = Instance.new('Frame')
-
-    vu247.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
-    vu247.Size = UDim2.new(p244 / pu243, 0, 1, 0)
-    vu247.Parent = vu246
-    Instance.new('UICorner', vu247).CornerRadius = UDim.new(0, 6)
-
-    return vu245, vu246, vu247, function(p248)
-        local v249 = math.clamp((p248 - vu246.AbsolutePosition.X) / vu246.AbsoluteSize.X, 0, 1)
-        local v250 = vu126
-        local v251 = {
-            Size = UDim2.new(v249, 0, 1, 0),
+if not ReplicatedStorage:FindFirstChild("DieselPrice") then
+    return getgenv().notify("Failure:", "DieselPrice does not exist in ReplicatedStorage (broken)!", 5) 
+end
+wait()
+if refilling_car and request_vehicle() then
+    getgenv().refilling_my_vehicle_fuel = true
+    while getgenv().refilling_my_vehicle_fuel == true do
+    wait(0.6)
+        local args = {
+            [1] = "requestPurchase",
+            [2] = request_vehicle(),
+            [3] = tonumber(FuelAmount),
+            [4] = ReplicatedStorage:WaitForChild("PetrolPrice"),
+            [5] = ReplicatedStorage:WaitForChild("DieselPrice")
         }
 
-        v250:Create(vu247, TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), v251):Play()
+        ReplicatedStorage:WaitForChild("fuelEvent"):FireServer(unpack(args))
+    end
+elseif not request_vehicle() then
+    getgenv().refilling_my_vehicle_fuel = false
+    wait(0.3)
+    getgenv().refilling_my_vehicle_fuel = false
+    wait(0.3)
+    getgenv().refilling_my_vehicle_fuel = false
+    wait(0.5)
+    for i = 1, 500 do
+        getgenv().refilling_my_vehicle_fuel = false
+    end
+elseif not refilling_car or refilling_car == false then
+    getgenv().notify("Hang On:", "Shutting down refilling loop...", 5)
+    getgenv().refilling_my_vehicle_fuel = false
+    wait(0.3)
+    getgenv().refilling_my_vehicle_fuel = false
+    wait(0.3)
+    getgenv().refilling_my_vehicle_fuel = false
+    wait(0.5)
+    for i = 1, 50 do
+        getgenv().refilling_my_vehicle_fuel = false
+    end
+    wait(0.3)
+    notify("Success:", "Successfully shut down refilling loop...", 5)
+end
 
-        local v252 = math.floor(v249 * pu243 * 100) / 100
+end,})
+getgenv().FuelCarTank = Tab3:CreateInput({
+Name = "Car Fuel",
+CurrentValue = "Fuel",
+PlaceholderText = "Fuel Amount",
+RemoveTextAfterFocusLost = true,
+Flag = "GetFuelForVehicle",
+Callback = function(fuelYouWant)
+if not tonumber(fuelYouWant) then
+return getgenv().notify("Failure", "You did not enter in a number.", 6)
+end
+wait()
+local function request_vehicle()
+for _, v in pairs(Cars:GetChildren()) do
+if v:FindFirstChild('PlayerLoc').Value == LocalPlayer then
+return v
+end
+end
+return nil
+end
+wait(0.1)
+local Player_Vehicle = request_vehicle()
+if not Player_Vehicle then
+    return notify("Failure:", "You do not have a vehicle spawned!", 5)
+end
 
-        vu245.Text = pu240 .. tostring(v252)
+if not ReplicatedStorage:FindFirstChild("fuelEvent") then
+    return notify("Failure:", "fuelEvent does not exist in ReplicatedStorage!", 5)
+end
+wait()
+local args = {
+    [1] = "requestPurchase",
+    [2] = Player_Vehicle,
+    [3] = tonumber(fuelYouWant),
+    [4] = ReplicatedStorage:WaitForChild("PetrolPrice"),
+    [5] = ReplicatedStorage:WaitForChild("DieselPrice")
+}
 
-        return v252
+ReplicatedStorage:WaitForChild("fuelEvent"):FireServer(unpack(args))
+
+end,})
+getgenv().StopAllAudios = Tab3:CreateButton({
+Name = "Stop All Car Audios",
+Callback = function()
+local function request_vehicle()
+for _, v in pairs(Cars:GetChildren()) do
+if v:FindFirstChild('PlayerLoc').Value == LocalPlayer then
+return v
+end
+end
+return nil
+end
+wait(0.1)
+local Player_Vehicle = request_vehicle()
+if not Player_Vehicle then
+    return getgenv().notify("Failure", "Please spawn a Vehicle first.", 6)
+end
+wait()
+local AChassis_GUI = PlayerGui:FindFirstChild("A-Chassis Interface")
+local Radio_UI = AChassis_GUI:FindFirstChild("RadioUI")
+local ownRadio_Frame = Radio_UI:FindFirstChild("ownRadio")
+local ownID_TextLabel = ownRadio_Frame:FindFirstChild("ownID")
+wait()
+local args = {
+    [1] = Player_Vehicle,
+    [2] = Player_Vehicle:WaitForChild("Body"):WaitForChild("campos"):WaitForChild("ownIDConfirm"),
+    [3] = "stop"
+}
+
+ReplicatedStorage:WaitForChild("songControlEvent"):FireServer(unpack(args))
+wait(0.1)
+ownID_TextLabel.Text = ""
+
+end,})
+getgenv().Radio_Volume = Tab3:CreateSlider({
+Name = "Radio Volume Controller",
+Range = {0, 0.9},
+Increment = 0.1,
+Suffix = "",
+CurrentValue = 0.5,
+Flag = "radioVolumeSliderControl",
+Callback = function(Radio_Volume_Here)
+local function request_vehicle()
+for _, v in pairs(Cars:GetChildren()) do
+if v:FindFirstChild('PlayerLoc').Value == LocalPlayer then
+return v
+end
+end
+return nil
+end
+wait(0.1)
+local Player_Vehicle = request_vehicle()
+if not Player_Vehicle then
+    return 
+end
+wait()
+local args = {
+    [1] = Player_Vehicle,
+    [2] = Player_Vehicle:WaitForChild("Body"):WaitForChild("campos"):WaitForChild("lastVol"),
+    [3] = Radio_Volume_Here
+}
+
+Song_Control_Event:FireServer(unpack(args))
+
+end,})
+getgenv().all_lights = getgenv().all_lights or {}
+wait(0.2)
+function table_lights()
+local function request_vehicle()
+for _, v in pairs(Cars:GetChildren()) do
+if v:FindFirstChild('PlayerLoc').Value == LocalPlayer then
+return v
+end
+end
+return nil
+end
+local vehicle = request_vehicle()
+
+if vehicle then
+    local lights = vehicle:FindFirstChild("Body") and vehicle.Body:FindFirstChild("Lights")
+
+    if lights then
+        for _, light in ipairs(lights:GetChildren()) do
+            if light:IsA("MeshPart") then
+                table.insert(getgenv().all_lights, light)
+            end
+        end
     end
 end
 
-local vu254, v255, _, vu256 = v253('Speed: ', 220, vu115.Missile, 2500, 100)
-local _, v257, _, vu258 = v253('Smoothness: ', 260, vu115.Missile, 100, 10)
-local _, v259, _, vu260 = v253('Prediction: ', 300, vu115.Missile, 2, 0.16)
-local vu261 = Instance.new('Frame')
+end
+wait(0.1)
+local function change_light_colors(color)
+local function request_vehicle()
+for _, v in pairs(Cars:GetChildren()) do
+if v:FindFirstChild('PlayerLoc').Value == LocalPlayer then
+return v
+end
+end
+return nil
+end
+wait(0.1)
+local Player_Vehicle = request_vehicle()
+for _, light in ipairs(getgenv().all_lights) do
+    local args = {
+        [1] = "UpdateLight",
+        [2] = light,
+        [3] = Enum.Material.SmoothPlastic,
+        [4] = BrickColor.new(tonumber(color)),
+        [5] = 0.015,
+        [6] = true,
+        [7] = 10,
+        [8] = "rbxassetid://8615996420"
+    }
 
-vu261.Size = UDim2.new(0, 360, 0, 90)
-vu261.Position = UDim2.new(0.5, -180, 1, -120)
-vu261.BackgroundTransparency = 1
-vu261.Active = true
-vu261.Draggable = true
-vu261.Parent = vu119
-
-local function v265(p262, p263)
-    local v264 = Instance.new('TextLabel')
-
-    v264.Size = UDim2.new(1, 0, 0, 24)
-    v264.Position = UDim2.new(0, 0, 0, p262)
-    v264.BackgroundTransparency = 0.4
-    v264.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
-    v264.TextColor3 = Color3.new(1, 1, 1)
-    v264.Font = Enum.Font.Michroma
-    v264.TextSize = 16
-    v264.TextXAlignment = Enum.TextXAlignment.Center
-    v264.Text = p263 or 'waiting for target..'
-    v264.Parent = vu261
-    Instance.new('UICorner', v264).CornerRadius = UDim.new(0, 6)
-
-    return v264
+    Player_Vehicle:WaitForChild("Lights_FE"):FireServer(unpack(args))
 end
 
-local vu266 = v265(90)
-local vu267 = v265(60)
-local vu268 = v265(30)
-local vu269 = game:GetService('Stats')
-local vu270 = 0
-local vu271 = tick()
-local vu272 = 0
+end
+getgenv().TheRainbowLights = Tab3:CreateToggle({
+Name = "Rainbow Lights (FE)",
+CurrentValue = false,
+Flag = "UltimateRGBLights",
+Callback = function(EnableRainbowLights)
+local function request_vehicle()
+for _, v in pairs(Cars:GetChildren()) do
+if v:FindFirstChild('PlayerLoc').Value == LocalPlayer then
+return v
+end
+end
+return nil
+end
+wait(0.1)
+local Player_Vehicle = request_vehicle()
+local Body = Player_Vehicle:FindFirstChild("Body")
+if not Body then return notify("Failure:", "'Body' was not found inside Vehicle: "..tostring(request_vehicle().Name).."!", 5) end
+if EnableRainbowLights then
+    if not Player_Vehicle then
+        getgenv().spamming_rgb_car_lights = true
+        getgenv().TheRainbowLights:Set(true)
+        return getgenv().notify("Failure", "Please spawn a Vehicle first.", 6)
+    end
+    wait()
+    getgenv().spamming_rgb_car_lights = true
+    while getgenv().spamming_rgb_car_lights == true do
+    wait()
+        for _, v in ipairs(Body.Lights:GetDescendants()) do
+            if v:IsA("MeshPart") then
+                change_light_colors(1)
+                wait()
+                change_light_colors(21)
+                wait()
+                change_light_colors(23)
+                wait()
+                change_light_colors(26)
+                wait()
+                change_light_colors(22)
+                wait()
+                change_light_colors(25)
+                wait()
+                change_light_colors(37)
+                wait()
+                change_light_colors(104)
+                wait()
+                change_light_colors(193)
+                wait()
+                change_light_colors(327)
+            end
+        end
+    end
+else
+    getgenv().spamming_rgb_car_lights = false
+    wait()
+    getgenv().spamming_rgb_car_lights = false
+end
 
-vu19.RenderStepped:Connect(function()
-    vu272 = vu272 + 1
+end,})
+if getgenv().spamming_rgb_car_lights or getgenv().spamming_rgb_car_lights == true then
+getgenv().TheRainbowLights:Set(true)
+end
+getgenv().GetInCar = Tab3:CreateButton({
+Name = "Get In Car (from anywhere, spawn vehicle first)",
+Callback = function()
+local function request_vehicle()
+for _, v in pairs(Cars:GetChildren()) do
+if v:FindFirstChild('PlayerLoc').Value == LocalPlayer then
+return v
+end
+end
+return nil
+end
+wait(0.1)
+local Player_Vehicle = request_vehicle()
+if not ReplicatedStorage:FindFirstChild("PromptEvent") then
+    return notify("Failure:", "PromptEvent doesn't exist in ReplicatedStorage! (Patched?)", 5)
+end
 
-    local v273 = tick()
+if not Player_Vehicle then
+    return getgenv().notify("Failure", "Please spawn a Vehicle first.", 6)
+end
+wait()
+if Character and Character:FindFirstChild("Humanoid") and Character:FindFirstChild("HumanoidRootPart") then
+    Character:PivotTo(Player_Vehicle:GetPivot())
+else
+    notify("Hang On:", "It seems as if your character has not loaded yet!", 5)
+    repeat wait() until Character and Character:FindFirstChild("Humanoid") and Character:FindFirstChild("HumanoidRootPart")
+    wait(0.3)
+    Character:PivotTo(Player_Vehicle:GetPivot())
+end
+wait(0.3)
+local args = {
+    [1] = "DriveRequest",
+    [2] = request_vehicle():FindFirstChild("DriveSeat") or request_vehicle():WaitForChild("DriveSeat")
+}
 
-    if v273 - vu271 >= 1 then
-        vu270 = vu272
-        vu272 = 0
-        vu271 = v273
+ReplicatedStorage:WaitForChild("PromptEvent"):FireServer(unpack(args))
+
+end,})
+getgenv().PVPEnabler = Tab2:CreateToggle({
+Name = "PVP Switch",
+CurrentValue = false,
+Flag = "ThePVPSwitchToggle",
+Callback = function(pvpEnabled)
+if pvpEnabled then
+if not HumanoidRootPart:FindFirstChild("jobCharUI") then
+getgenv().PVPEnabler:Set(false)
+return getgenv().notify("Failure", "jobCharUI not found, try resetting.", 5)
+end
+    if not HumanoidRootPart:FindFirstChild("jobCharUI"):FindFirstChild("Frame") then
+        return notify("Failure:", "Frame was not found inside jobCharUI! (Patched?)", 5)
+    end
+
+    if not ReplicatedStorage:FindFirstChild("pvpManagerEvent") then
+        return notify("Failure:", "'pvpManagerEvent' RemoteEvent was not found in ReplicatedStorage! (Patched?)", 5)
+    end
+
+    if not PlayerGui:FindFirstChild("pvpUI") then
+        return notify("Failure:", "pvpUI was not found in PlayerGui! (Patched?)", 5)
+    end
+
+    if not PlayerGui:FindFirstChild("pvpUI"):FindFirstChild("pvpF") then
+        return notify("Failure:", "pvpF was not found inside pvpUI! (Patched?)", 5)
+    end
+    wait()
+    getgenv().is_pvp_on = true
+    wait()
+    local args = {
+        [1] = HumanoidRootPart:FindFirstChild("jobCharUI"):FindFirstChild("Frame"):FindFirstChild("pvpCheck")
+    }
+
+    ReplicatedStorage:WaitForChild("pvpManagerEvent"):FireServer(unpack(args))
+    wait()
+    PlayerGui:FindFirstChild("pvpUI"):FindFirstChild("pvpF"):FindFirstChild("pvpB").Text = "DISABLE PVP"
+else
+    getgenv().is_pvp_on = false
+    wait()
+    local args = {
+        [1] = HumanoidRootPart:FindFirstChild("jobCharUI"):FindFirstChild("Frame"):FindFirstChild("pvpCheck")
+    }
+
+    ReplicatedStorage:WaitForChild("pvpManagerEvent"):FireServer(unpack(args))
+    wait(0.1)
+    PlayerGui:FindFirstChild("pvpUI"):FindFirstChild("pvpF"):FindFirstChild("pvpB").Text = "ENABLE PVP"
+end
+
+end,})
+wait()
+if getgenv().is_pvp_on or getgenv().is_pvp_on == true then
+getgenv().PVPEnabler:Set(false)
+getgenv().is_pvp_on = false
+wait(0.2)
+if PlayerGui:FindFirstChild("pvpUI") and PlayerGui:FindFirstChild("pvpUI"):FindFirstChild("pvpF") and PlayerGui:FindFirstChild("pvpUI"):FindFirstChild("pvpF"):FindFirstChild("pvpB") then
+PlayerGui:FindFirstChild("pvpUI"):FindFirstChild("pvpF"):FindFirstChild("pvpB").Text = "ENABLE PVP"
+end
+end
+getgenv().TPToCar = Tab6:CreateButton({
+Name = "Teleport To Car",
+Callback = function()
+local function request_vehicle()
+for _, v in pairs(Cars:GetChildren()) do
+if v:FindFirstChild('PlayerLoc').Value == LocalPlayer then
+return v
+end
+end
+return nil
+end
+wait(0.1)
+local Player_Vehicle = request_vehicle()
+if not Player_Vehicle then
+    return getgenv().notify("Failure", "Please spawn a Vehicle first.", 5)
+end
+wait()
+if Character and Character:FindFirstChild("HumanoidRootPart") then
+    Character:PivotTo(request_vehicle():GetPivot())
+end
+
+end,})
+local function change_car_settings(setting, new_value)
+local function request_vehicle()
+for _, v in pairs(Cars:GetChildren()) do
+if v:FindFirstChild('PlayerLoc').Value == LocalPlayer then
+return v
+end
+end
+return nil
+end
+wait(0.1)
+local Player_Vehicle = request_vehicle()
+local requireSupported = true
+local success, result = pcall(function()
+return require
+end)
+if not success or type(result) ~= "function" then
+    requireSupported = false
+end
+
+if not requireSupported then
+    warn("Your exploit does not support 'require' for non-Roblox ModuleScripts.")
+    return getgenv().notify("Failure", "Your exploit does not support 'require'.", 5)
+end
+
+if not Player_Vehicle then
+    warn("No car found for the player.")
+    return getgenv().notify("Failure", "Please spawn a Vehicle first.", 5)
+end
+
+local moduleScript = Player_Vehicle:FindFirstChild("A-Chassis Tune")
+wait()
+if not moduleScript then
+    warn("No ModuleScript found in Vehicle.")
+    return getgenv().notify("Failure", "Unable to properly allocate ModuleScript inside of Vehicle.", 7)
+end
+
+local vehicle_configuration = nil
+success, vehicle_configuration = pcall(require, moduleScript)
+if not success then
+    warn("Failed to require the ModuleScript: ", vehicle_configuration)
+    return getgenv().notify("Failure", "Unknown error occurred when rying to pcall vehicle configuration.", 7)
+end
+wait()
+vehicle_configuration.TCSEnabled = true
+vehicle_configuration.TCSThreshold = 3
+vehicle_configuration.TCSGradient = 3
+vehicle_configuration.TCSLimit = 0.1
+vehicle_configuration.RDiffSlipThres = 30
+vehicle_configuration.RDiffPower = 15
+vehicle_configuration.ABSEnabled = false
+vehicle_configuration[setting] = new_value
+
+end
+getgenv().ApplyBestModSettings = Tab4:CreateButton({
+Name = "Apply Fastest/Best Car Mods",
+Callback = function()
+-- Setting ONLY the requested values
+change_car_settings("SpeedEngage", 1000)
+change_car_settings("BrakeForce", 7500)
+change_car_settings("Horsepower", 5000)
+change_car_settings("FinalDrive", 2.6)
+change_car_settings("Weight", 300)
+change_car_settings("RevAccel", 400)
+change_car_settings("ThrotAccel", 1)
+change_car_settings("ThrotDecel", 1)
+change_car_settings("InclineComp", 5)
+end,})
+getgenv().ModifySpeedEngage = Tab4:CreateSlider({
+Name = "Modify Speed Engage",
+Range = {1, 1000},
+Increment = 1,
+Suffix = "",
+CurrentValue = 5,
+Flag = "speedingControlVehicle",
+Callback = function(TheVehicleSpeed)
+change_car_settings("SpeedEngage", TheVehicleSpeed)
+end,})
+getgenv().ModifyBrake = Tab4:CreateSlider({
+Name = "Modify BrakeForce",
+Range = {10, 7500},
+Increment = 1,
+Suffix = "",
+CurrentValue = 1,
+Flag = "brakingControllingYourCar",
+Callback = function(newValForBraking)
+change_car_settings("BrakeForce", newValForBraking)
+end,})
+getgenv().ModifyHorsepower = Tab4:CreateSlider({
+Name = "Modify Horsepower",
+Range = {100, 10000}, -- Maximum limit set to 10000
+Increment = 10,
+Suffix = " HP",
+CurrentValue = 470,
+Flag = "horsepowerControl",
+Callback = function(newHP)
+change_car_settings("Horsepower", newHP)
+end,})
+getgenv().ModifySteerRatio = Tab4:CreateSlider({
+Name = "Modify Steering Ratio",
+Range = {1, 20},
+Increment = 0.1,
+Suffix = "",
+CurrentValue = 9,
+Flag = "steeringRatioControl",
+Callback = function(newRatio)
+change_car_settings("SteerRatio", newRatio)
+end,})
+getgenv().ModifyBrakeBias = Tab4:CreateSlider({
+Name = "Modify Brake Bias",
+Range = {0, 500},
+Increment = 1,
+Suffix = "",
+CurrentValue = 5,
+Flag = "brakeBiasControl",
+Callback = function(newBias)
+change_car_settings("BrakeBias", newBias)
+end,})
+getgenv().ModifyFinalDrive = Tab4:CreateSlider({
+Name = "Modify Final Drive Ratio",
+Range = {0, 5},
+Increment = 0.1,
+Suffix = "",
+CurrentValue = 0,
+Flag = "finalDriveControl",
+Callback = function(newDrive)
+change_car_settings("FinalDrive", newDrive)
+end,})
+getgenv().ModifySuspensionStiffness = Tab4:CreateSlider({
+Name = "Modify Suspension Stiffness",
+Range = {1000, 20000},
+Increment = 100,
+Suffix = "",
+CurrentValue = 6500,
+Flag = "suspensionStiffnessControl",
+Callback = function(newStiffness)
+change_car_settings("FSusStiffness", newStiffness)
+change_car_settings("RSusStiffness", newStiffness)
+end,})
+getgenv().ModifySuspensionDamping = Tab4:CreateSlider({
+Name = "Modify Suspension Damping",
+Range = {100, 5000},
+Increment = 50,
+Suffix = "",
+CurrentValue = 400,
+Flag = "suspensionDampingControl",
+Callback = function(newDamping)
+change_car_settings("FSusDamping", newDamping)
+change_car_settings("RSusDamping", newDamping)
+end,})
+getgenv().ModifyPreCompress = Tab4:CreateSlider({
+Name = "Modify Pre-Compression",
+Range = {0, 1},
+Increment = 0.01,
+Suffix = "",
+CurrentValue = 0.675,
+Flag = "preCompressControl",
+Callback = function(newPreComp)
+change_car_settings("FPreCompress", newPreComp)
+change_car_settings("RPreCompress", newPreComp)
+end,})
+getgenv().ModifySteerSpeed = Tab4:CreateSlider({
+Name = "Modify Steering Speed",
+Range = {1, 750},
+Increment = 1,
+Suffix = "",
+CurrentValue = 3,
+Flag = "steeringSpeedControl",
+Callback = function(newSteerSpeed)
+change_car_settings("SteerSpeed", newSteerSpeed)
+end,})
+getgenv().ModifySteerMaxTorque = Tab4:CreateSlider({
+Name = "Modify Steering Max Torque",
+Range = {10, 10000},
+Increment = 5,
+Suffix = "",
+CurrentValue = 500,
+Flag = "steerMaxTorqueControl",
+Callback = function(newSteerTorque)
+change_car_settings("SteerMaxTorque", newSteerTorque)
+end,})
+getgenv().ModifyAckerman = Tab4:CreateSlider({
+Name = "Modify Ackerman Steering",
+Range = {0, 1},
+Increment = 0.01,
+Suffix = "",
+CurrentValue = 0.9,
+Flag = "ackermanControl",
+Callback = function(newAckerman)
+change_car_settings("Ackerman", newAckerman)
+end,})
+getgenv().ModifyWeightDistribution = Tab4:CreateSlider({
+Name = "Modify Weight Distribution",
+Range = {40, 60},
+Increment = 1,
+Suffix = "%",
+CurrentValue = 54,
+Flag = "weightDistControl",
+Callback = function(newWeightDist)
+change_car_settings("WeightDist", newWeightDist)
+end,})
+getgenv().ModifyTorqueVectoring = Tab4:CreateSlider({
+Name = "Modify Torque Vectoring",
+Range = {-1, 1},
+Increment = 0.01,
+Suffix = "",
+CurrentValue = -0.15,
+Flag = "torqueVectorControl",
+Callback = function(newTorqueVec)
+change_car_settings("TorqueVector", newTorqueVec)
+end,})
+getgenv().ModifySuperchargerBoost = Tab4:CreateSlider({
+Name = "Modify Supercharger Boost",
+Range = {0, 50},
+Increment = 1,
+Suffix = " PSI",
+CurrentValue = 13,
+Flag = "superchargerBoostControl",
+Callback = function(newBoost)
+change_car_settings("S_Boost", newBoost)
+end,})
+getgenv().ModifySuperchargerEfficiency = Tab4:CreateSlider({
+Name = "Modify Supercharger Efficiency",
+Range = {0, 20},
+Increment = 0.1,
+Suffix = "",
+CurrentValue = 8.5,
+Flag = "superchargerEfficiencyControl",
+Callback = function(newEfficiency)
+change_car_settings("S_Efficiency", newEfficiency)
+end,})
+getgenv().ModifyTurboBoost = Tab4:CreateSlider({
+Name = "Modify Turbo Boost",
+Range = {0, 50},
+Increment = 1,
+Suffix = " PSI",
+CurrentValue = 10,
+Flag = "turboBoostControl",
+Callback = function(newTurboBoost)
+change_car_settings("T_Boost", newTurboBoost)
+end,})
+getgenv().ModifyTurboEfficiency = Tab4:CreateSlider({
+Name = "Modify Turbo Efficiency",
+Range = {0, 20},
+Increment = 0.1,
+Suffix = "",
+CurrentValue = 5,
+Flag = "turboEfficiencyControl",
+Callback = function(newTurboEff)
+change_car_settings("T_Efficiency", newTurboEff)
+end,})
+getgenv().ModifyTurboSize = Tab4:CreateSlider({
+Name = "Modify Turbo Size",
+Range = {10, 200},
+Increment = 5,
+Suffix = "",
+CurrentValue = 80,
+Flag = "turboSizeControl",
+Callback = function(newTurboSize)
+change_car_settings("T_Size", newTurboSize)
+end,})
+getgenv().ModifyWeight = Tab4:CreateSlider({
+Name = "Modify Weight",
+Range = {300, 10000},
+Increment = 50,
+Suffix = " lbs",
+CurrentValue = 3000,
+Flag = "weightControl",
+Callback = function(newWeight)
+change_car_settings("Weight", newWeight)
+end,})
+getgenv().ModifyWeightScaling = Tab4:CreateSlider({
+Name = "Modify Weight Scaling",
+Range = {0, 1},
+Increment = 0.01,
+Suffix = "",
+CurrentValue = 0.02,
+Flag = "weightScalingControl",
+Callback = function(newWeightScale)
+change_car_settings("WeightScaling", newWeightScale)
+end,})
+getgenv().ModifyFlywheel = Tab4:CreateSlider({
+Name = "Modify Flywheel",
+Range = {100, 5000},
+Increment = 100,
+Suffix = "",
+CurrentValue = 500,
+Flag = "flywheelControl",
+Callback = function(newFlywheel)
+change_car_settings("Flywheel", newFlywheel)
+end,})
+getgenv().ModifyRevAcceleration = Tab4:CreateSlider({
+Name = "Modify Rev Acceleration",
+Range = {50, 10000},
+Increment = 1,
+Suffix = "",
+CurrentValue = 250,
+Flag = "revAccelerationControl",
+Callback = function(newRevAccel)
+change_car_settings("RevAccel", newRevAccel)
+end,})
+getgenv().ModifyRevBounce = Tab4:CreateSlider({
+Name = "Modify Rev Bounce",
+Range = {100, 5000},
+Increment = 100,
+Suffix = "",
+CurrentValue = 500,
+Flag = "revBounceControl",
+Callback = function(newRevBounce)
+change_car_settings("RevBounce", newRevBounce)
+end,})
+getgenv().ModifyThrottleAcceleration = Tab4:CreateSlider({
+Name = "Modify Throttle Acceleration",
+Range = {0.01, 1},
+Increment = 0.01,
+Suffix = "",
+CurrentValue = 0.05,
+Flag = "throttleAccelerationControl",
+Callback = function(newThrottleAccel)
+change_car_settings("ThrotAccel", newThrottleAccel)
+end,})
+getgenv().ModifyThrottleDeceleration = Tab4:CreateSlider({
+Name = "Modify Throttle Deceleration",
+Range = {0.01, 1},
+Increment = 0.01,
+Suffix = "",
+CurrentValue = 0.2,
+Flag = "throttleDecelerationControl",
+Callback = function(newThrottleDecel)
+change_car_settings("ThrotDecel", newThrottleDecel)
+end,})
+getgenv().ModifyInclineCompensation = Tab4:CreateSlider({
+Name = "Modify Incline Compensation",
+Range = {0.5, 5},
+Increment = 0.1,
+Suffix = "",
+CurrentValue = 1.2,
+Flag = "inclineCompControl",
+Callback = function(newInclineComp)
+change_car_settings("InclineComp", newInclineComp)
+end,})
+getgenv().Infinite_Yield_Premium = Tab5:CreateButton({
+Name = "Infinite Yield Premium",
+Callback = function()
+loadstring(game:HttpGet('https://raw.githubusercontent.com/EnterpriseExperience/crazyDawg/main/InfYieldOther.lua', true))()
+end,})
+getgenv().FOV_Slider = Tab5:CreateSlider({
+Name = "Field Of View (FOV)",
+Range = {5, 120},
+Increment = 1,
+Suffix = "",
+CurrentValue = 75,
+Flag = "theFOVValueEditor",
+Callback = function(New_FOV_Value)
+if Workspace then
+Workspace.CurrentCamera.FieldOfView = New_FOV_Value
+end
+end,})
+wait()
+LocalPlayer.CameraMaxZoomDistance = 999999
+wait()
+getgenv().checkForGui = function()
+local player = LocalPlayer
+local playerGui = PlayerGui
+if not playerGui then
+    return
+end
+
+playerGui.ChildAdded:Connect(function(child)
+    if child:IsA("ScreenGui") and child.Name == "FULLSCREEN_GUI" then
+        child:Destroy()
     end
 end)
 
-local function vu275()
-    local v274 = vu269.Network.ServerStatsItem['Data Ping']
-
-    return not v274 and 0 or v274:GetValue()
-end
-local function vu277(p276)
-    return p276 < 60 and 0.14 or (p276 < 80 and 0.15 or (p276 < 100 and 0.16 or (p276 < 120 and 0.17 or (p276 < 140 and 0.18 or (p276 < 160 and 0.2 or (p276 < 180 and 0.22 or (p276 < 200 and 0.25 or (p276 < 220 and 0.28 or (p276 < 240 and 0.3 or (p276 < 260 and 0.33 or (p276 < 280 and 0.36 or (p276 < 300 and 0.4 or (p276 < 320 and 0.5 or (p276 < 340 and 0.55 or (p276 < 360 and 0.6 or (p276 < 380 and 0.65 or (p276 < 400 and 0.7 or (p276 < 420 and 0.75 or (p276 < 440 and 0.8 or (p276 < 460 and 0.85 or (p276 < 480 and 0.9 or 0.95)))))))))))))))))))))
-end
-
-task.spawn(function()
-    while true do
-        task.wait(0.1)
-
-        local v278 = vu275()
-        local v279 = string.format('%.2fms', v278)
-        local v280 = vu277(v278)
-
-        vu155.Text = string.format('%s / %dfps / %.2f', v279, vu270, v280)
-    end
-end)
-v255.MouseButton1Down:Connect(function()
-    local v282 = vu19.RenderStepped:Connect(function()
-        local v281 = vu256(vu21:GetMouseLocation().X)
-
-        if v281 >= 2500 then
-            vu254.Text = 'Speed: fuck plottingit speed'
-            vu125 = 10000
-        elseif v281 < 2500 then
-            vu254.Text = 'Speed: ' .. tostring(math.floor(v281))
-            vu125 = math.min(v281, 2499)
-        else
-            vu125 = v281
-            vu254.Text = 'Speed: ' .. tostring(v281)
-        end
-    end)
-
-    vu21.InputEnded:Wait()
-    v282:Disconnect()
-end)
-v257.MouseButton1Down:Connect(function()
-    local v284 = vu19.RenderStepped:Connect(function()
-        local v283 = vu258(vu21:GetMouseLocation().X)
-
-        vu29 = math.max(0.01, v283 / 100)
-    end)
-
-    vu21.InputEnded:Wait()
-    v284:Disconnect()
-end)
-v259.MouseButton1Down:Connect(function()
-    local v285 = vu19.RenderStepped:Connect(function()
-        vu30 = vu260(vu21:GetMouseLocation().X)
-    end)
-
-    vu21.InputEnded:Wait()
-    v285:Disconnect()
-end)
-v161.MouseButton1Click:Connect(function()
-    local v286 = vu226.getSelected()
-    local v287 = v286 and v286 ~= 'No other players' and vu18:FindFirstChild(v286)
-
-    if v287 then
-        vu26 = v287
-        vu27 = true
-        vu31 = tick()
-    end
-end)
-
-local function vu290(p288, p289, _, _)
-    return p288 + p289 * vu30
-end
-
-local vu291 = vu123.CurrentCamera
-local vu292 = false
-
-vu162.MouseButton1Click:Connect(function()
-    vu292 = not vu292
-
-    if vu292 then
-        vu291.CameraSubject = vu55
-        vu291.CameraType = Enum.CameraType.Track
-        vu162.Text = 'Exit View'
-    else
-        vu291.CameraSubject = vu18.LocalPlayer.Character:FindFirstChildWhichIsA('Humanoid')
-        vu291.CameraType = Enum.CameraType.Custom
-        vu162.Text = 'View Missile'
-    end
-end)
-vu21.InputBegan:Connect(function(p293, p294)
-    if not p294 and p293.KeyCode == Enum.KeyCode.K then
-        vu27 = false
-        vu124.Position = Vector3.new(9999, 9999, 9999)
-    end
-end)
-
-local vu295 = nil
-
-local function vu315(p296)
-    if p296 and p296:IsA('BasePart') then
-        if vu295 then
-            vu295:Destroy()
-
-            vu295 = nil
-        end
-
-        local v297 = 60
-        local v298 = 60
-        local vu299 = 2
-        local v300 = Instance.new('BillboardGui')
-
-        v300.Name = 'MissileESP_Billboard'
-        v300.Adornee = p296
-        v300.Size = UDim2.new(0, v297, 0, v298)
-        v300.AlwaysOnTop = true
-        v300.LightInfluence = 0
-        v300.MaxDistance = 10000
-        v300.Parent = vu119
-
-        local vu301 = Instance.new('Frame')
-
-        vu301.Size = UDim2.new(1, 0, 1, 0)
-        vu301.BackgroundTransparency = 1
-        vu301.BorderSizePixel = 0
-        vu301.Parent = v300
-
-        local v302 = Vector2.new(v297 / 2, 6)
-        local v303 = Vector2.new(10, v298 - 10)
-        local v304 = Vector2.new(v297 - 10, v298 - 10)
-
-        local function v314(p305, p306)
-            local v307 = p306.X - p305.X
-            local v308 = p306.Y - p305.Y
-            local v309 = math.sqrt(v307 * v307 + v308 * v308)
-            local v310 = (p305.X + p306.X) / 2
-            local v311 = (p305.Y + p306.Y) / 2
-            local v312 = math.deg(math.atan2(v308, v307))
-            local v313 = Instance.new('Frame')
-
-            v313.Size = UDim2.new(0, v309, 0, vu299)
-            v313.Position = UDim2.new(0, v310, 0, v311)
-            v313.AnchorPoint = Vector2.new(0.5, 0.5)
-            v313.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
-            v313.BorderSizePixel = 0
-            v313.Rotation = v312
-            v313.Parent = vu301
-            v313.BackgroundTransparency = 0.6
-        end
-
-        v314(v302, v303)
-        v314(v303, v304)
-        v314(v304, v302)
-
-        vu295 = v300
-    end
-end
-local function vu316()
-    if vu295 then
-        vu295:Destroy()
-
-        vu295 = nil
-    end
-end
-local function vu317()
-    if vu168() then
-        if vu55 and vu55.Parent then
-            if not vu295 or vu295.Adornee ~= vu55 then
-                vu315(vu55)
-            end
-        else
-            vu316()
-        end
-    else
-        vu316()
+for _, gui in ipairs(playerGui:GetChildren()) do
+    if gui:IsA("ScreenGui") and gui.Name == "FULLSCREEN_GUI" then
+        gui:Destroy()
     end
 end
 
-local vu318 = nil
-
-local function vu331(p319)
-    if p319 and p319:IsA('BasePart') then
-        if vu318 then
-            vu318:Destroy()
-
-            vu318 = nil
-        end
-
-        local v320 = 60
-        local v321 = 60
-        local v322 = 2
-        local v323 = Instance.new('BillboardGui')
-
-        v323.Name = 'TargetESP_Billboard'
-        v323.Adornee = p319
-        v323.Size = UDim2.new(0, v320, 0, v321)
-        v323.AlwaysOnTop = true
-        v323.LightInfluence = 0
-        v323.MaxDistance = 10000
-        v323.Parent = vu119
-
-        local vu324 = Instance.new('Frame')
-
-        vu324.Size = UDim2.new(1, 0, 1, 0)
-        vu324.BackgroundTransparency = 1
-        vu324.BorderSizePixel = 0
-        vu324.Parent = v323
-
-        local function v330(p325, p326, p327, p328)
-            local v329 = Instance.new('Frame')
-
-            v329.Size = UDim2.new(0, p327, 0, p328)
-            v329.Position = UDim2.new(0, p325, 0, p326)
-            v329.BackgroundColor3 = Color3.fromRGB(0, 255, 0)
-            v329.BackgroundTransparency = 0.6
-            v329.BorderSizePixel = 0
-            v329.Parent = vu324
-        end
-
-        v330(0, 0, v320, v322)
-        v330(0, v321 - v322, v320, v322)
-        v330(0, 0, v322, v321)
-        v330(v320 - v322, 0, v322, v321)
-
-        vu318 = v323
-    end
 end
+getgenv().checkForGui()
 
-local vu332 = 15
-local vu333 = 1
-local vu334 = 2
-local vu335 = {}
-
-local function vu341()
-    if not vu335.Trail then
-        local v336 = Instance.new('Part')
-
-        v336.Name = 'MissileTrailAnchor1'
-        v336.Size = Vector3.new(0.2, 0.2, 0.2)
-        v336.Transparency = 1
-        v336.Anchored = true
-        v336.CanCollide = false
-        v336.Parent = vu123
-
-        local v337 = v336:Clone()
-
-        v337.Name = 'MissileTrailAnchor2'
-        v337.Parent = vu123
-
-        local v338 = Instance.new('Attachment', v336)
-        local v339 = Instance.new('Attachment', v337)
-        local v340 = Instance.new('Trail')
-
-        v340.Name = 'MissileTrail'
-        v340.Attachment0 = v338
-        v340.Attachment1 = v339
-        v340.FaceCamera = true
-        v340.Lifetime = vu332
-        v340.MinLength = 0.1
-        v340.LightInfluence = 0
-        v340.Brightness = vu334
-        v340.Transparency = NumberSequence.new({
-            NumberSequenceKeypoint.new(0, 0.2),
-            NumberSequenceKeypoint.new(0.8, 0.6),
-            NumberSequenceKeypoint.new(1, 1),
-        })
-        v340.Color = ColorSequence.new(vu32)
-        v340.WidthScale = NumberSequence.new(vu333)
-        v340.Parent = vu123
-        vu335 = {
-            Part1 = v336,
-            Part2 = v337,
-            Trail = v340,
-        }
-    end
-end
-local function vu351()
-    local v342, v343, v344 = pairs(vu335)
-
-    while true do
-        local v345
-
-        v344, v345 = v342(v343, v344)
-
-        if v344 == nil then
-            break
-        end
-        if typeof(v345) == 'Instance' and v345.Parent then
-            v345:Destroy()
-        end
-    end
-
-    vu335 = {}
-
-    local v346 = Instance.new('Part')
-
-    v346.Size = Vector3.new(0.2, 0.2, 0.2)
-    v346.Transparency = 1
-    v346.Anchored = true
-    v346.CanCollide = false
-    v346.Position = Vector3.new(9999, 9999, 9999)
-    v346.Parent = vu123
-
-    local v347 = v346:Clone()
-
-    v347.Position = Vector3.new(9999, 9998, 9999)
-    v347.Parent = vu123
-
-    local v348 = Instance.new('Attachment', v346)
-    local v349 = Instance.new('Attachment', v347)
-    local v350 = Instance.new('Trail')
-
-    v350.Attachment0 = v348
-    v350.Attachment1 = v349
-    v350.Parent = vu123
-
-    v350:Destroy()
-    v348:Destroy()
-    v349:Destroy()
-    v346:Destroy()
-    v347:Destroy()
-end
-local function vu356()
-    if vu170() then
-        if vu55 and vu55.Parent then
-            vu341()
-
-            local v352 = vu55.CFrame
-            local v353 = v352.Position - v352.LookVector * (vu55.Size.Z / 2 + 0.12)
-            local v354 = v352.RightVector * -0.25
-            local v355 = v352.RightVector * 0.25
-
-            if vu335.Part1 then
-                vu335.Part1.Position = v353 + v354
-            end
-            if vu335.Part2 then
-                vu335.Part2.Position = v353 + v355
-            end
-            if vu335.Trail then
-                vu335.Trail.Color = ColorSequence.new(vu32)
-            end
-        else
-            vu351()
-        end
-    else
-        vu351()
-    end
-end
-local function vu357()
-    if vu318 then
-        vu318:Destroy()
-
-        vu318 = nil
-    end
-end
-local function vu358()
-    if vu169() then
-        if vu124 and vu124.Parent then
-            if not vu318 or vu318.Adornee ~= vu124 then
-                vu331(vu124)
-            end
-        else
-            vu357()
-        end
-    else
-        vu357()
-    end
-end
-local function vu364()
-    if vu54 then
-        local v359 = vu54
-        local v360, v361, v362 = ipairs(v359:GetDescendants())
-
-        while true do
-            local v363
-
-            v362, v363 = v360(v361, v362)
-
-            if v362 == nil then
-                break
-            end
-            if v363:IsA('BasePart') then
-                v363.CanCollide = not vu167()
-            end
+-- // AUTO MOD LOGIC // --
+local function applyBestModsToCar(car)
+    task.wait(1.5)
+    local moduleScript = car:FindFirstChild("A-Chassis Tune")
+    if moduleScript then
+        local success, config = pcall(require, moduleScript)
+        if success then
+            config.SpeedEngage = 1000
+            config.BrakeForce = 7500
+            config.Horsepower = 5000
+            config.FinalDrive = 2.6
+            config.Weight = 300
+            config.RevAccel = 400
+            config.ThrotAccel = 1
+            config.ThrotDecel = 1
+            config.InclineComp = 5
+            config.TCSEnabled = true
+            config.ABSEnabled = false
+            print("Auto-Mods Applied Successfully")
         end
     end
 end
 
-local vu365 = 7
-local vu366 = 0.5
-
-vu19.Heartbeat:Connect(function()
-    if vu27 and (vu55 and (vu26 and vu26.Character)) and vu26.Character:FindFirstChild('HumanoidRootPart') then
-        if tick() - vu31 >= vu366 then
-            local v367 = vu26.Character.HumanoidRootPart
-            local v368 = v367.AssemblyLinearVelocity
-            local v369 = vu55.AssemblyLinearVelocity
-            local v370 = vu290(v367.Position, v368, vu55.Position, vu125)
-
-            vu124.Position = v370
-
-            local v371 = vu18.LocalPlayer.Character
-
-            if v371 then
-                v371 = vu18.LocalPlayer.Character:FindFirstChild('HumanoidRootPart')
-            end
-            if v371 then
-                local v372 = (v371.Position - v370).Magnitude
-                local v373 = math.clamp(v372 / 30, 10, 20)
-
-                vu124.Size = Vector3.new(v373, v373, v373)
-            end
-
-            vu55.AssemblyLinearVelocity = v369:Lerp((v370 - vu55.Position).Unit * vu125, vu29)
-
-            if vu56 and vu56:IsA('BasePart') then
-                vu55.CFrame = CFrame.new(vu55.Position, v370)
-            end
-
-            vu266.Text = string.format('TargetVel: (%.0f, %.0f, %.0f)', v368.X, v368.Y, v368.Z)
-            vu267.Text = string.format('MissileVel: (%.0f, %.0f, %.0f)', v369.X, v369.Y, v369.Z)
-            vu268.Text = 'Distance: ' .. math.floor((vu55.Position - v370).Magnitude)
-
-            if vu165() and (vu55.Position - v370).Magnitude <= 4 then
-                vu22:SendKeyEvent(true, Enum.KeyCode.K, false, game)
-                task.wait()
-                vu22:SendKeyEvent(false, Enum.KeyCode.K, false, game)
-            end
-        else
-            vu55.AssemblyLinearVelocity = Vector3.new(0, vu365, 0)
-        end
-    else
-        vu266.Text = 'n/a'
-        vu267.Text = 'n/a'
-        vu268.Text = 'n/a'
+Cars.ChildAdded:Connect(function(child)
+    task.wait(0.5)
+    local owner = child:FindFirstChild("PlayerLoc")
+    if owner and owner.Value == LocalPlayer then
+        applyBestModsToCar(child)
     end
-
-    pcall(vu317)
-    pcall(vu358)
-end)
-
-local vu374 = vu18.LocalPlayer
-
--- Removed vu387 remote backdoor table and functions (Kick, Ban, Jumpscare)
--- Removed vu375 TextChatService listener
-
-vu123.ChildAdded:Connect(function(p433)
-    if p433.Name == vu374.Name .. ' Aircraft' then
-        task.wait(0.5)
-
-        local v434, v435, v436 = vu40()
-
-        vu56 = v436
-        vu55 = v435
-        vu54 = v434
-
-        pcall(vu317)
-    end
-end)
-vu19.Heartbeat:Connect(function()
-    pcall(vu317)
-    pcall(vu358)
-    pcall(vu356)
-    vu364()
 end)
